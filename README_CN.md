@@ -1,17 +1,17 @@
 # Marlene Wang 职业主页维护说明
 
-本站使用 Astro 5 静态生成、Markdown 内容集合和 KaTeX。GitHub Actions 在每次推送到 `main` 后部署到 GitHub Pages。内容文件中的示例有明确标记。空字段用于等待真实资料。
+网站由 Astro 静态生成。[正式网站](https://marlenewang.github.io/)使用 GitHub Actions 发布到 GitHub Pages。提交到 `main` 的内容以及公开仓库中的草稿源文件都可以被浏览。
 
-## 本地预览
+## 本地预览与发布
 
-使用 Node.js 22.12 或更高版本。在仓库根目录运行：
+使用 Node.js 22.12 或更新版本。在仓库根目录运行：
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开终端显示的 URL。发布前可以检查生产构建：
+打开终端显示的地址。发布前运行：
 
 ```sh
 npm run build
@@ -19,42 +19,47 @@ npm run check
 npm run preview
 ```
 
-如果运行环境限制写入用户配置目录，可在 Astro 命令前添加 `ASTRO_TELEMETRY_DISABLED=1`。
+若本机限制 Astro 写入用户配置目录，可在 Astro 命令前加 `ASTRO_TELEMETRY_DISABLED=1`。验证 GitHub 项目子路径时，用相同的 `SITE_BASE` 运行构建和检查，例如 `SITE_BASE=/repo-name npm run build` 及 `SITE_BASE=/repo-name npm run check`。
 
-## 模块与文件路径
+建议在分支上编辑，验证后将分支合入 `main`。仓库 **Settings → Pages** 的发布源为 **GitHub Actions**。现有工作流 `.github/workflows/pages.yml` 会安装锁定依赖、构建并检查 `dist`，随后发布静态文件和 `.nojekyll`。打开 GitHub 仓库 **Actions → Deploy personal website** 可以查看发布状态。需要回滚时，用 GitHub 的 Revert 或 `git revert` 创建反向提交，随后通过相同工作流发布。
 
-| 模块 | 文件 | 更新方法 |
+## 页面、视觉与导航
+
+| 内容 | 文件或目录 | 编辑方法 |
 | --- | --- | --- |
-| 首页、个人简介、照片、社交链接、联系方式 | `src/data/profile.json` | 更新 `headline`、`intro`、`about`、`directions` 等字段。上传照片后填入 `photo` 与 `photoAlt`。 |
-| 首页布局与工程配图 | `src/pages/index.astro`、`public/images/drilling-rig.webp` | 调整模块顺序，或更新配图、图片说明及替代文本。当前配图是生成的示意图。 |
-| 工作经历 | `src/data/records.json` 的 `experience` | 追加记录，按希望显示的顺序排列。 |
-| 本科、硕士及后续学历 | 同文件的 `education` | 填写学校和时间，或追加记录。 |
-| 技能和专业分组 | 同文件的 `expertise` | 每组使用 `title`、`description` 和 `skills`。未来可在 `src/components/Expertise.astro` 添加技能层级或证书关联。 |
-| 项目 | `src/content/projects/` | 每个 Markdown 文件生成独立详情页。 |
-| 专业资质 | `src/data/records.json` 的 `certifications` | 追加证书记录，`url` 可填写公开验证网址。上传附件后使用相对链接，例如从资质页使用 `../downloads/public-certificate.pdf`。 |
-| 技术文章 | `src/content/articles/` | 每篇文章一个 Markdown 文件。搜索、分类和标签自动读取已发布内容。 |
-| 摄影和旅行 | `src/data/records.json` 的 `interests` | 添加标题、说明和可选 `image`、`alt`。 |
-| 简历 | `public/downloads/` 与 `src/data/profile.json` | 上传公开版 PDF，将 `resume` 设置为 `downloads/resume.pdf`。 |
-| 导航 | `src/data/navigation.json` | 追加例如 `{"label":"Resources","path":"resources/"}`。页脚链接位于 `src/layouts/Base.astro`。 |
-| 中文概览 | `src/pages/zh/index.astro` | 修改中文简介。完整双语内容可在 `src/pages/zh/` 按相同路由扩展。 |
-| 颜色与布局 | `src/styles/site.css` | 修改浅色和深色的 CSS 变量、网格及响应式断点。 |
+| 全站配色与尺寸 | `src/styles/tokens.css` | 修改颜色变量。每个 `light-dark()` 先写浅色值，再写深色值。此文件也集中管理字号、间距、字号层级和边线。 |
+| 全站中英文字体 | `src/styles/tokens.css` | 修改 `--serif`、`--sans`、`--mono`。当前使用系统字体。添加自托管字体时，请核对字体许可证并优先使用 WOFF2。 |
+| 页面布局 | `src/styles/site.css` | 首页网格、文章排版、手机断点、键盘焦点和动效设置。 |
+| 姓名、简介、兴趣与发展方向 | `src/data/profile.json` | 编辑 `name`、`role`、`intro`、`about`、`interests`、`learning`、`directions`。将学习中的方向放入 `learning`。 |
+| 头像、封面、社交分享图 | `src/data/profile.json`、`public/images/` | 分别填写 `photo`、`heroImage`、`socialImage` 和对应的替代文本。分享图建议使用 1200 × 630 像素，请同步填写尺寸。更换首页配图时，请同时更新或清空 `heroImageVariants` 响应式图片数组。首页配图的说明和署名使用 `heroCaption` 与 `heroImageCredit`。 |
+| MW 标识与 Favicon | `src/components/Mark.astro`、`public/images/mark.svg` | 分别用于导航与浏览器标签页。 |
+| 工作经历、学历、技能、证书、兴趣 | `src/data/records.json` | 编辑对应数组，按希望展示的顺序排列。 |
+| 首页精选内容 | `src/pages/index.astro`、`src/content/projects/` | 首页只展示少量摘选。用项目的 `featured: true` 设置精选。 |
+| 项目及文章 | `src/content/projects/`、`src/content/articles/` | 每个 Markdown 文件独立成页，文件名决定网址。 |
+| 在线 CV、联系方式 | `src/pages/cv.astro`、`src/data/profile.json` | CV 复用公开资料和教育记录。填写 `email`、`linkedin` 或 `github` 后，相应入口才会显示。 |
+| 主导航与页脚 | `src/data/navigation.json`、`src/layouts/Base.astro` | 新主导航项示例 `{"label":"Resources","zh":"资源","path":"resources/"}`。次要栏目放在页脚。 |
+| 中文概览 | `src/pages/zh/index.astro` | 中文概览与英文首页互相链接。英文详情目前通过中文概览访问。只有对应的翻译页才标注 `hreflang`。 |
+| SEO | `src/layouts/Base.astro`、`src/pages/sitemap.xml.ts`、`src/pages/robots.txt.ts` | 布局生成 Title、摘要、canonical、社交卡片和首页人物结构化数据。站点地图自动收录已发布的内容。 |
 
-工作、教育和资质记录支持 `title`、`organization`、`period`、`description`、`details`（职责或补充说明数组）及可选 `url`。没有可发布的真实经历时保留空数组。
+新增独立页面时，复制 `src/content/pages/example-page.md`，改名为如 `resources.md`，填写标题、摘要和内容，移除草稿标记，再添加导航入口（可选）。已有内容的文件名尽量保持稳定，以便外部链接继续有效。
 
-## 发布项目、文章和独立页面
+## 职业档案
 
-复制现有的 Markdown 示例并改名，文件名决定页面路径。项目需要 `title`、`summary` 和 `category`，分类可选 Engineering Projects、Research Projects、Computational Simulation、Independent Projects。项目图片可通过 `image: images/example.webp` 与 `imageAlt` 添加。文章需要标题、摘要、分类及 `date: YYYY-MM-DD`，标签使用 `tags: [Fluid mechanics, Drilling]`。正式内容可移除 `example: true`。使用 `draft: true` 可以保留草稿并排除对应网页。
+- 工作经历在 `experience` 中录入。用 `title` 填岗位、`organization` 填组织、`period` 填起止时间、`location` 填地点。`responsibilities`、`practice`、`contributions` 分别接受字符串数组。`projects` 引用已发布项目的文件名。例如 `["cuttings-transport"]`。
+- 学历在 `education` 中录入。除 `title`、`organization` 和 `period` 外，可以填写 `location`、`status`、`description` 和 `details`。
+- 技能在 `expertise[].skills` 中录入，可以使用短文本，也可以使用对象。例如 `{"name":"CFD–DEM Coupling","projects":["cuttings-transport"]}`。还可以填写 `articles` 和 `credentials`。可选的 `status` 用于区分 `Professional focus`、`Currently learning`、`Future direction`。
+- 证书在 `certifications` 中录入。用 `id` 填稳定页面锚点，`title` 填证书名称，`organization` 填签发机构，`issueDate` 和 `expiryDate` 使用 `YYYY-MM-DD`，`url` 填公开验证链接，`skills` 填相关技能名称。只有 `showCredentialId: true` 时才在网页显示 `credentialId`。如果编号不适合公开，请直接留空。
+- 简历 PDF 放到 `public/downloads/`（初次使用可新建目录），并将 `profile.json` 的 `resume` 设为如 `downloads/resume.pdf`。清空该字段即可隐藏下载入口。
+- 个人兴趣在 `interests` 中维护，可填写 `description`、`image`、`alt`。用 `gallery` 添加包含 `image`、`alt`、`caption` 的图片对象。用 `page` 链接独立页面，例如 `photography/`。
 
-Markdown 正文支持标题、链接、图片和表格。行内公式用 `$...$`，独立公式用 `$$...$$`。使用 `public/images/` 中的图片时，可使用 HTML 图片标签（`<img src="…" alt="…">`），其中路径从最终页面出发，例如项目 `/projects/my-project/` 使用 `../../images/my-photo.webp`。应保持已发布文件名稳定，以便旧链接继续有效。
+## 项目、文章与图片
 
-新增独立页面时，将 `src/content/pages/example-page.md` 复制为如 `resources.md`，更新标题、摘要与正文，移除草稿标记，再按需配置导航。
+项目可复制 `src/content/projects/case-study-template.md`。案例章节用 Markdown 标题维护，包括背景、问题、目标、方法、工具、职责、结果、技术图和参考文献。类别可选 Engineering Projects、Research Projects、Computational Simulation、Independent Projects。`featured` 控制首页精选，`topics` 用于显示技术主题。用 `relatedProjects`、`relatedArticles` 关联实际已发布的项目与文章。用 `attachments` 关联公开 PDF，例如 `[{label: "Public technical note (PDF)", path: "downloads/note.pdf"}]`。正式公开成果移除 `example: true`，草稿使用 `draft: true`。只在确认后填入个人贡献、工程数据与结果。
 
-## GitHub Pages
+文章填写 `title`、`summary`、`category` 和 `date`，可选 `updated`（不早于发布日期）。预设分类包括 Drilling Engineering、Well Construction、Well Integrity、Fluid Mechanics、Computational Simulation、Engineering Technology 和 Professional Development。标签使用 `tags: [Fluid mechanics, Cuttings transport]`，目录从二级和三级标题生成，阅读时间按正文估算。文章之间会根据共享标签、分类和 `relatedArticles` 推荐，也可通过 `relatedProjects` 指定相关项目。
 
-在仓库的 **Settings → Pages** 中选择 **GitHub Actions**。工作流在 `.github/workflows/pages.yml`，用 Node.js 22 安装锁定依赖，构建并检查 `dist`，再上传和发布静态产物。根站点使用空路径，项目站点的路径从 Pages 配置自动读取。本地可使用 `SITE_BASE=/repo-name npm run build` 模拟项目子路径，并用相同变量运行 `npm run check`。
+正文支持 GFM 表格、代码块、行内 `$...$` 与块级 `$$...$$` 公式。流程图和图表可导出成优化的 SVG 或 WebP，像普通图片一样插入，并提供清楚的替代文本。公开图片放到 `public/images/`，尽量使用 WebP，标注其性质与来源。项目封面使用 `image: images/example.webp` 和 `imageAlt`。正文使用公开目录图片时，从页面最终地址计算相对路径，例如 `/projects/my-project/` 中可使用 `<img src="../../images/example.webp" alt="…" width="1200" height="800" loading="lazy">`。
 
-如果仓库来自 Fork，在 **Actions** 页面确认工作流已启用，并检查 **Settings → Actions → General** 是否允许工作流中的 Actions。故障出现时打开失败的运行记录，定位第一个失败步骤。构建失败时检查 Node 版本、锁文件与 Markdown 元数据。部署失败时检查 Pages 发布源，以及部署作业的 `pages: write`、`id-token: write` 和 `github-pages` 环境。仓库用 Astro 构建，产物带有 `.nojekyll`。
+## 隐私
 
-## 发布前核对
-
-GitHub Pages 会公开发布纳入构建的内容，公开仓库中的草稿源文件也可被访问。只提交允许公开的照片、证书、简历和项目描述。内部报告、工程数据及公司资料应留在仓库之外。
+只提交可以公开的图片、履历和资料。公开仓库中的 JSON、草稿 Markdown、未挂链接的 PDF 和隐藏显示的证书字段仍可被下载。企业内部报告、井场敏感信息、非公开工程数据和个人敏感信息应保留在仓库之外。

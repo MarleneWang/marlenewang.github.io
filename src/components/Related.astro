@@ -1,0 +1,13 @@
+---
+import { href } from '../data/site';
+interface Props {
+  title: string;
+  collection: 'projects' | 'knowledge';
+  entries: { id: string; data: { title: string } }[];
+}
+const { title, collection, entries } = Astro.props;
+---
+{entries.length > 0 && <section class="related">
+  <h2>{title}</h2>
+  <ul>{entries.map(entry => <li><a class="text-link" href={href(`${collection}/${entry.id}/`)}>{entry.data.title} →</a></li>)}</ul>
+</section>}

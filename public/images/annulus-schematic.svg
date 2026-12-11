@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380">
+  <title>Concentric annulus cross-section</title>
+  <desc>The annular flow region lies between the outer and inner boundaries.</desc>
+  <rect width="640" height="380" fill="#fafafa"/>
+  <circle cx="236" cy="190" r="132" fill="#f0ecf5" stroke="#171717" stroke-width="2"/>
+  <circle cx="236" cy="190" r="68" fill="#fff" stroke="#171717" stroke-width="2"/>
+  <path d="M235 44v292M88 190h298" fill="none" stroke="#858585" stroke-dasharray="5 6"/>
+  <g fill="none" stroke="#6d577f" stroke-width="2">
+    <path d="M327 95h72m-104 59h104m-81 93h81"/>
+    <circle cx="327" cy="95" r="3" fill="#6d577f"/>
+    <circle cx="295" cy="154" r="3" fill="#6d577f"/>
+    <circle cx="318" cy="247" r="3" fill="#6d577f"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="18" fill="#171717">
+    <text x="414" y="101">Outer boundary</text>
+    <text x="414" y="160">Inner boundary</text>
+    <text x="414" y="253">Annular flow region</text>
+  </g>
+</svg>

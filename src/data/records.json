@@ -6,12 +6,42 @@
   ],
   "certifications": [],
   "interests": [
-    {"title":"Photography","description":"Space for selected photographs and captions.","image":"","alt":""},
-    {"title":"Travel","description":"Space for travel notes and photo essays.","image":"","alt":""}
+    {"title":"Photography","gallery":[]},
+    {"title":"Travel","gallery":[]},
+    {"title":"Sports"},
+    {"title":"Personal Projects"},
+    {"title":"Other Interests"}
   ],
   "expertise": [
-    {"title":"Drilling & well construction","description":"Well delivery, field oversight, and the engineering decisions that support safe and reliable operations.","skills":["Drilling Engineering","Well Construction","Engineering Supervision","Well Integrity","Technical Incident Analysis"]},
-    {"title":"Fluid mechanics & transport","description":"Flow physics and solids transport in wellbore and multiphase systems.","skills":["Fluid Mechanics","Cuttings Transport"]},
-    {"title":"Computational simulation","description":"Numerical modeling of flow and coupled fluid–particle systems.","skills":["Computational Fluid Dynamics","CFD–DEM Coupling","ANSYS Fluent","Altair EDEM"]}
+    {
+      "title":"Drilling & Well Construction",
+      "description":"The planning and execution of drilling and well construction.",
+      "skills":["Drilling Engineering","Well Construction",{"name":"Cuttings Transport","articles":["annular-velocity"]}]
+    },
+    {
+      "title":"Well Integrity & Technical Assurance",
+      "description":"Technical assurance and the engineering considerations that underpin well integrity.",
+      "skills":["Well Integrity"]
+    },
+    {
+      "title":"Fluid Mechanics & Transport Phenomena",
+      "description":"Fluid motion and the transport of solids in annular and multiphase flows.",
+      "skills":[{"name":"Fluid Mechanics","articles":["annular-velocity"]},"Multiphase Flow"]
+    },
+    {
+      "title":"Computational Engineering",
+      "description":"Numerical modeling of flow and coupled fluid–particle systems.",
+      "skills":["Computational Fluid Dynamics",{"name":"CFD–DEM Coupling","projects":["cuttings-transport"]}]
+    },
+    {
+      "title":"Engineering Supervision & Technical Analysis",
+      "description":"Field oversight and structured review of technical incidents.",
+      "skills":["Engineering Supervision","Technical Incident Analysis"]
+    },
+    {
+      "title":"Engineering Software & Digital Tools",
+      "description":"Software relevant to fluid simulation and discrete element modeling.",
+      "skills":["ANSYS Fluent","Altair EDEM"]
+    }
   ]
 }

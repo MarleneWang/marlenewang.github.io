@@ -6,12 +6,13 @@ const methods = [
   { label: 'Email', url: profile.email && `mailto:${profile.email}`, text: profile.email },
   { label: 'LinkedIn', url: profile.linkedin, text: 'Open LinkedIn profile →' },
   { label: 'GitHub', url: profile.github, text: 'Open GitHub profile →' },
-  { label: 'Résumé', url: profile.resume && href(profile.resume), text: 'Download résumé ↓', download: true },
-];
+  { label: 'Online CV', url: href('cv/'), text: 'View curriculum vitae →' },
+  { label: 'PDF CV', url: profile.resume && href(profile.resume), text: 'Download CV ↓', download: true },
+].filter(method => method.url);
 ---
-<Page title="Contact" intro="Connect with Marlene Wang.">
+<Page title="Contact" intro="Professional inquiries and links for Marlene Wang.">
   <dl class="contact-list">{methods.map(method => <div>
     <dt>{method.label}</dt>
-    <dd>{method.url ? <a class="text-link" href={method.url} download={method.download}>{method.text}</a> : <span>To be added</span>}</dd>
+    <dd><a class="text-link" href={method.url} download={method.download}>{method.text}</a></dd>
   </div>)}</dl>
 </Page>

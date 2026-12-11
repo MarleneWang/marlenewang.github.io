@@ -11,6 +11,11 @@ export const collections = {
       image: z.string().optional(),
       imageAlt: z.string().optional(),
       example: z.boolean().default(false),
+      featured: z.boolean().default(false),
+      topics: z.array(z.string()).default([]),
+      attachments: z.array(z.object({ label: z.string(), path: z.string() })).default([]),
+      relatedProjects: z.array(z.string()).default([]),
+      relatedArticles: z.array(z.string()).default([]),
     }),
   }),
   articles: defineCollection({
@@ -20,7 +25,12 @@ export const collections = {
       category: z.string(),
       tags: z.array(z.string()).default([]),
       date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
       example: z.boolean().default(false),
+      relatedArticles: z.array(z.string()).default([]),
+      relatedProjects: z.array(z.string()).default([]),
+    }).refine(data => !data.updated || data.updated >= data.date, {
+      path: ['updated'], message: 'Updated date must be on or after the publication date.',
     }),
   }),
   pages: defineCollection({

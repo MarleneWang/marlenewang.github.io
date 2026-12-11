@@ -1,11 +1,14 @@
 ---
 title: Annular velocity and cuttings transport
 summary: A short reference on calculating bulk annular velocity and interpreting it in a wellbore flow context.
-category: Drilling engineering
+category: Drilling Engineering
 tags: [Fluid mechanics, Cuttings transport]
 date: 2026-12-11
 example: true
+relatedProjects: [cuttings-transport]
 ---
+
+## Calculating annular velocity
 
 Bulk annular velocity describes the average axial speed implied by the fluid flow rate and the annular area. For a circular, concentric annulus with outer diameter $D_o$ and inner diameter $D_i$,
 

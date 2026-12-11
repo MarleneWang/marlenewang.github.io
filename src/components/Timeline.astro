@@ -1,14 +1,37 @@
 ---
-const { records, empty } = Astro.props;
-type Entry = {title: string; organization?: string; period?: string; description?: string; details?: string[]; url?: string};
+import { projects, href } from '../data/site';
+import type { TimelineEntry } from '../data/records';
+interface Props { records: TimelineEntry[]; empty: string; kind?: 'experience' | 'education' }
+const { records, empty, kind = 'experience' } = Astro.props;
+const available = kind === 'experience' && records.some(entry => entry.projects?.length)
+  ? await projects() : [];
 ---
 {records.length ? <ol class="timeline">
-  {records.map((entry: Entry) => <li>
-    <p class="overline">{entry.period || 'Dates to be added'}</p>
-    <h2>{entry.title}</h2>
-    <p>{entry.organization || 'Organization to be added'}</p>
-    {entry.description && <p>{entry.description}</p>}
-    {!!entry.details?.length && <ul>{entry.details.map(detail => <li>{detail}</li>)}</ul>}
-    {entry.url && <a class="text-link" href={entry.url}>View credential →</a>}
-  </li>)}
-</ol> : <div class="empty">{empty}</div>}
+  {records.map(entry => {
+    const related = available.filter(project => entry.projects?.includes(project.id));
+    const details = [
+      { label: kind === 'education' ? 'Details' : 'Responsibilities', items: entry.responsibilities || entry.details },
+      { label: 'Engineering practice', items: entry.practice },
+      { label: 'Technical contributions', items: entry.contributions },
+    ].filter(group => group.items?.length);
+    return <li>
+      <div>
+        {entry.period && <p class="overline period">{entry.period}</p>}
+        {entry.location && <p>{entry.location}</p>}
+      </div>
+      <div>
+        <h2>{entry.title}</h2>
+        {entry.organization && <p>{entry.organization}</p>}
+        {entry.status && <p>{entry.status}</p>}
+        {entry.description && <p>{entry.description}</p>}
+        {details.length > 0 && <dl class="entry-details">{details.map(group => <>
+          <dt>{group.label}</dt><dd><ul>{group.items?.map(item => <li>{item}</li>)}</ul></dd>
+        </>)}</dl>}
+        {related.length > 0 && <dl class="entry-details"><dt>Related projects</dt><dd><ul>{related.map(project =>
+          <li><a class="text-link" href={href(`projects/${project.id}/`)}>{project.data.title}</a></li>
+        )}</ul></dd></dl>}
+        {entry.url && <a class="text-link" href={entry.url}>More information →</a>}
+      </div>
+    </li>;
+  })}
+</ol> : <p class="empty">{empty}</p>}

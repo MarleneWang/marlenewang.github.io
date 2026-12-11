@@ -1,19 +1,35 @@
 ---
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
+import Related from '../../components/Related.astro';
 import Page from '../../layouts/Page.astro';
-import { articles, href } from '../../data/site';
+import { articleCategory, articleDate, articles, dateLabel, estimatedReadingTime, href, projects, relatedArticles } from '../../data/site';
 export async function getStaticPaths() {
   return (await articles()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { Content } = await render(entry);
-const date = entry.data.date.toISOString().slice(0, 10);
+const { Content, headings } = await render(entry);
+const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const articleLinks = relatedArticles(entry, await articles());
+const projectLinks = (await projects()).filter(item => entry.data.relatedProjects.includes(item.id));
 ---
-<Page title={entry.data.title} intro={entry.data.summary} back={{ label: 'Knowledge', url: href('knowledge/') }}>
-  <article class="prose">
-    <p class="overline">{entry.data.category} · {entry.data.example ? 'Sample article' : <time datetime={date}>{date}</time>}</p>
-    <ul class="tags">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
-    <Content />
-  </article>
+<Page title={entry.data.title} intro={entry.data.summary} ogType="article" back={{ label: 'Knowledge', url: href('knowledge/') }}>
+  <div class="detail-meta">
+    <span class="overline">{articleCategory(entry.data.category)}{entry.data.example && ' / Sample article'}</span>
+    <span>Published <time datetime={articleDate(entry.data.date)}>{dateLabel(entry.data.date)}</time></span>
+    {entry.data.updated && <span>Updated <time datetime={articleDate(entry.data.updated)}>{dateLabel(entry.data.updated)}</time></span>}
+    <span>{estimatedReadingTime(entry.body)} min read</span>
+  </div>
+  <div class:list={{ 'reading-layout': toc.length > 0 }}>
+    {toc.length > 0 && <nav class="toc" aria-label="On this page">
+      <p class="overline">On this page</p>
+      <ol>{toc.map(heading => <li data-depth={heading.depth}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+    </nav>}
+    <article class="prose">
+      <Content />
+      <ul class="tags" aria-label="Article tags">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
+    </article>
+  </div>
+  <Related title="Related articles" collection="knowledge" entries={articleLinks} />
+  <Related title="Related projects" collection="projects" entries={projectLinks} />
 </Page>

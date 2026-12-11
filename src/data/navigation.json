@@ -1,8 +1,7 @@
 [
-  {"label":"Home","path":""},
-  {"label":"About","path":"about/"},
-  {"label":"Experience","path":"experience/"},
-  {"label":"Expertise","path":"expertise/"},
-  {"label":"Projects","path":"projects/"},
-  {"label":"Knowledge","path":"knowledge/"}
+  {"label":"About","zh":"关于","path":"about/"},
+  {"label":"Experience","zh":"工作经历","path":"experience/"},
+  {"label":"Expertise","zh":"专业方向","path":"expertise/"},
+  {"label":"Projects","zh":"项目","path":"projects/"},
+  {"label":"Knowledge","zh":"技术文章","path":"knowledge/"}
 ]

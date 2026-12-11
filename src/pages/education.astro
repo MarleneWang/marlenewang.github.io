@@ -1,8 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
 import Timeline from '../components/Timeline.astro';
-import records from '../data/records.json';
+import { education } from '../data/records';
 ---
-<Page title="Education" intro="Degree programs and academic background.">
-  <Timeline records={records.education} empty="Education details will be added here." />
+<Page title="Education" intro="Academic background and degree programs.">
+  <Timeline records={education} kind="education" empty="Education records are pending publication." />
+  {education.length > 0 && education.some(entry => !entry.period || !entry.organization) && <p class="quiet" style="margin-top:1rem">Institution and date details are pending for some entries.</p>}
 </Page>

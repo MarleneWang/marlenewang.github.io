@@ -1,0 +1,54 @@
+import data from './records.json';
+
+export type TimelineEntry = {
+  title: string;
+  organization?: string;
+  period?: string;
+  location?: string;
+  description?: string;
+  status?: string;
+  details?: string[];
+  responsibilities?: string[];
+  practice?: string[];
+  contributions?: string[];
+  projects?: string[];
+  url?: string;
+};
+
+export type Credential = {
+  id?: string;
+  title: string;
+  organization?: string;
+  issueDate?: string;
+  expiryDate?: string;
+  period?: string;
+  description?: string;
+  credentialId?: string;
+  showCredentialId?: boolean;
+  url?: string;
+  skills?: string[];
+};
+
+export type Skill = {
+  name: string;
+  status?: 'Professional focus' | 'Currently learning' | 'Future direction';
+  projects?: string[];
+  articles?: string[];
+  credentials?: string[];
+};
+
+type ExpertiseGroup = { title: string; description: string; skills: (string | Skill)[]; };
+type Interest = {
+  title: string;
+  description?: string;
+  image?: string;
+  alt?: string;
+  page?: string;
+  gallery?: { image: string; alt: string; caption?: string }[];
+};
+
+export const experience = data.experience as TimelineEntry[];
+export const education = data.education as TimelineEntry[];
+export const credentials = data.certifications as Credential[];
+export const expertiseGroups = data.expertise as ExpertiseGroup[];
+export const interests = data.interests as Interest[];

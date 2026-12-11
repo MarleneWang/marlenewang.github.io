@@ -3,17 +3,47 @@ import Page from '../../layouts/Page.astro';
 import { categories, href, projects } from '../../data/site';
 const entries = await projects();
 ---
-<Page title="Projects" intro="Engineering work, research, simulation, and independent studies.">
-  <nav class="category-nav" aria-label="Project categories">{categories.map((name, i) => <a href={`#category-${i}`}>{name}</a>)}</nav>
-  {categories.map((category, index) => {
-    const items = entries.filter(({ data }) => data.category === category);
-    return <section class="collection-section" id={`category-${index}`}>
-      <h2>{category}</h2>
-      {items.length ? <div class="card-grid">{items.map(entry => <article class="card">
-        {entry.data.image && <img class="card-image" src={href(entry.data.image)} alt={entry.data.imageAlt || ''} loading="lazy" />}
-        {entry.data.example && <p class="overline">Illustrative project</p>}
-        <h3><a href={href(`projects/${entry.id}/`)}>{entry.data.title} →</a></h3><p>{entry.data.summary}</p>
-      </article>)}</div> : <p class="empty">Projects to be added.</p>}
-    </section>;
-  })}
+<Page title="Projects" intro="Engineering, research, computational simulation, and independent work.">
+  {entries.length > 0 && <>
+    <div class="project-filter" role="group" aria-label="Filter by project category" hidden>
+      <button type="button" data-project-filter="" aria-pressed="true">All projects</button>
+      {categories.map(category => <button type="button" data-project-filter={category} aria-pressed="false">{category}</button>)}
+    </div>
+    <p id="project-status" class="search-status" aria-live="polite" hidden></p>
+  </>}
+  <div>
+    {entries.map(entry => <article class="archive-row" data-project-category={entry.data.category}>
+      <div class="archive-meta">
+        <p class="overline">{entry.data.category}</p>
+        {entry.data.example && <span>Illustrative study</span>}
+      </div>
+      <div>
+        {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} loading="lazy" decoding="async" />}
+        <h2><a href={href(`projects/${entry.id}/`)}>{entry.data.title} <span aria-hidden="true">→</span></a></h2>
+        <p>{entry.data.summary}</p>
+        {entry.data.topics.length > 0 && <ul class="tags" aria-label="Project topics">{entry.data.topics.map(topic => <li>{topic}</li>)}</ul>}
+      </div>
+    </article>)}
+  </div>
+  {!entries.length && <p class="empty">Projects are pending publication.</p>}
 </Page>
+<script>
+  const controls = document.querySelector<HTMLElement>('.project-filter');
+  const status = document.querySelector<HTMLElement>('#project-status');
+  if (controls && status) {
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-project-category]')];
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-project-filter]')];
+    controls.hidden = false;
+    status.hidden = false;
+    const filter = (active: HTMLButtonElement) => {
+      const category = active.dataset.projectFilter;
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+      rows.forEach(row => { row.hidden = !!category && row.dataset.projectCategory !== category; });
+      const count = rows.filter(row => !row.hidden).length;
+      status.textContent = count ? `${count} ${count === 1 ? 'project' : 'projects'}` : 'No published projects in this category.';
+    };
+    buttons.forEach(button => button.addEventListener('click', () => filter(button)));
+    const initial = buttons[0];
+    if (initial) filter(initial);
+  }
+</script>

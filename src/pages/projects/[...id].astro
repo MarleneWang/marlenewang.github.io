@@ -1,18 +1,31 @@
 ---
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
+import Related from '../../components/Related.astro';
 import Page from '../../layouts/Page.astro';
-import { href, projects } from '../../data/site';
+import { articles, href, projects } from '../../data/site';
 export async function getStaticPaths() {
   return (await projects()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const [allProjects, allArticles] = await Promise.all([projects(), articles()]);
+const projectLinks = allProjects.filter(item => item.id !== entry.id && entry.data.relatedProjects.includes(item.id));
+const articleLinks = allArticles.filter(item => entry.data.relatedArticles.includes(item.id));
 ---
 <Page title={entry.data.title} intro={entry.data.summary} back={{ label: 'Projects', url: href('projects/') }}>
+  <div class="detail-meta">
+    <span class="overline">{entry.data.category}</span>
+    {entry.data.example && <span>Illustrative study outline</span>}
+  </div>
   <article class="prose">
-    <p class="overline">{entry.data.category}{entry.data.example && ' · Illustrative project'}</p>
-    {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} />}
+    {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} decoding="async" />}
     <Content />
+    {entry.data.attachments.length > 0 && <>
+      <h2>Attachments</h2>
+      <ul>{entry.data.attachments.map(file => <li><a href={href(file.path)}>{file.label}</a></li>)}</ul>
+    </>}
   </article>
+  <Related title="Related projects" collection="projects" entries={projectLinks} />
+  <Related title="Related articles" collection="knowledge" entries={articleLinks} />
 </Page>

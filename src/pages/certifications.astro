@@ -1,8 +1,23 @@
 ---
 import Page from '../layouts/Page.astro';
-import Timeline from '../components/Timeline.astro';
-import records from '../data/records.json';
+import { credentials } from '../data/records';
+import { href } from '../data/site';
 ---
-<Page title="Certifications" intro="Professional qualifications and technical training.">
-  <Timeline records={records.certifications} empty="Verified credentials and training details will be added here." />
+<Page title="Certifications" intro="Professional credentials and training.">
+  {credentials.length === 0 ? <p class="empty">Verified credentials are pending publication.</p> :
+    <ol class="timeline">{credentials.map(entry => <li id={entry.id}>
+      <div>{entry.issueDate && <p class="overline period">Issued <time datetime={entry.issueDate}>{entry.issueDate}</time></p>}
+        {entry.expiryDate && <p>Expires <time datetime={entry.expiryDate}>{entry.expiryDate}</time></p>}
+        {!entry.issueDate && entry.period && <p class="overline period">{entry.period}</p>}
+      </div>
+      <div>
+        <h2>{entry.title}</h2>
+        {entry.organization && <p>{entry.organization}</p>}
+        {entry.description && <p>{entry.description}</p>}
+        {entry.showCredentialId && entry.credentialId && <p>Credential ID {entry.credentialId}</p>}
+        {entry.url && <a class="text-link" href={entry.url}>Verify credential →</a>}
+        {!!entry.skills?.length && <ul class="tags" aria-label="Related skills">{entry.skills.map(skill => <li>{skill}</li>)}</ul>}
+      </div>
+    </li>)}</ol>}
+  <div class="profile-links"><a class="text-link" href={href('expertise/')}>View expertise →</a></div>
 </Page>

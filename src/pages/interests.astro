@@ -1,11 +1,18 @@
 ---
 import Page from '../layouts/Page.astro';
-import records from '../data/records.json';
+import { interests } from '../data/records';
 import { href } from '../data/site';
+
+const entries = interests.filter(entry => entry.description || entry.image || entry.page || entry.gallery?.length);
 ---
-<Page title="Personal interests" intro="Photography, travel, and other interests beyond engineering.">
-  <div class="card-grid">{records.interests.map(entry => <article class="card">
-    {entry.image && <img class="card-image" src={href(entry.image)} alt={entry.alt} loading="lazy" />}
-    <h2>{entry.title}</h2><p>{entry.description}</p>
-  </article>)}</div>
+<Page title="Personal interests" intro="Photography, travel, and personal projects.">
+  {entries.length > 0 ? <div class="interest-list">{entries.map(entry => <section class="interest-entry">
+    {entry.image && <img src={href(entry.image)} alt={entry.alt || ''} loading="lazy" decoding="async" />}
+    <h2>{entry.page ? <a href={href(entry.page)}>{entry.title}</a> : entry.title}</h2>
+    {entry.description && <p>{entry.description}</p>}
+    {entry.gallery?.map(item => <figure>
+      <img src={href(item.image)} alt={item.alt} loading="lazy" decoding="async" />
+      {item.caption && <figcaption>{item.caption}</figcaption>}
+    </figure>)}
+  </section>)}</div> : <p class="empty">Personal galleries and notes are pending publication.</p>}
 </Page>

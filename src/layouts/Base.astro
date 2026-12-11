@@ -1,11 +1,48 @@
 ---
 import '../styles/site.css';
+import Mark from '../components/Mark.astro';
 import profile from '../data/profile.json';
 import nav from '../data/navigation.json';
 import { href } from '../data/site';
-const { title, description = profile.intro, lang = 'en' } = Astro.props;
-const home = href();
+
+const {
+  title, description = profile.intro, lang = 'en', image = profile.socialImage,
+  imageAlt = profile.socialImageAlt, ogType = 'website', isProfile = false, noindex = false,
+} = Astro.props;
 const current = Astro.url.pathname;
+const home = href();
+const chinese = lang === 'zh-CN';
+const chineseHome = href('zh/');
+const localHome = chinese ? chineseHome : home;
+const localized = current === home || current === chineseHome;
+const active = (url: string) => url === home ? current === url : current.startsWith(url);
+const canonical = new URL(current, Astro.site ?? Astro.url);
+const siteTitle = title ? `${title} | ${profile.name}` : `${profile.name} | Petroleum Engineering & Fluid Mechanics`;
+const cover = new URL(href(image), canonical);
+const footer = [
+  { label: 'Education', zh: '教育背景', path: 'education/' },
+  { label: 'Certifications', zh: '证书', path: 'certifications/' },
+  { label: 'CV', zh: '简历', path: 'cv/' },
+  { label: 'Interests', zh: '个人兴趣', path: 'interests/' },
+  { label: 'Contact', zh: '联系', path: 'contact/' },
+];
+const person = {
+  '@type': 'Person',
+  '@id': new URL(home + '#marlene-wang', canonical).href,
+  name: profile.name,
+  url: new URL(home, canonical).href,
+  description: profile.intro,
+  knowsAbout: profile.directions,
+  sameAs: [profile.github, profile.linkedin].filter(Boolean),
+  ...(profile.photo && { image: new URL(href(profile.photo), canonical).href }),
+};
+const structured = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  inLanguage: lang,
+  mainEntity: person,
+}).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -13,10 +50,33 @@ const current = Astro.url.pathname;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#f7f7f3" />
-  {Astro.site && <link rel="canonical" href={new URL(current, Astro.site)} />}
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical.href} />
+  {localized && <>
+    <link rel="alternate" hreflang="en" href={new URL(home, canonical).href} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(chineseHome, canonical).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(home, canonical).href} />
+  </>}
   <link rel="icon" href={href('images/mark.svg')} type="image/svg+xml" />
-  <title>{title ? `${title} | ${profile.name}` : `${profile.name} | Engineering & Fluid Mechanics`}</title>
+  <title>{siteTitle}</title>
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content={profile.name} />
+  <meta property="og:title" content={siteTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical.href} />
+  <meta property="og:locale" content={chinese ? 'zh_CN' : 'en_US'} />
+  {localized && <meta property="og:locale:alternate" content={chinese ? 'en_US' : 'zh_CN'} />}
+  <meta property="og:image" content={cover.href} />
+  <meta property="og:image:alt" content={imageAlt} />
+  {image === profile.socialImage && <>
+    <meta property="og:image:width" content={profile.socialImageWidth} />
+    <meta property="og:image:height" content={profile.socialImageHeight} />
+  </>}
+  <meta name="twitter:card" content="summary_large_image" />
+  {isProfile && <script type="application/ld+json" is:inline set:html={structured} />}
   <script is:inline>
     try {
       const theme = localStorage.getItem('marlene-theme');
@@ -25,33 +85,33 @@ const current = Astro.url.pathname;
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{chinese ? '跳至正文' : 'Skip to content'}</a>
   <header class="site-header">
     <div class="shell header-row">
-      <a class="brand" href={home}><span class="monogram" aria-hidden="true">MW</span><span>{profile.name}</span></a>
-      <nav id="main-nav" aria-label="Main navigation">
+      <a class="brand" href={localHome} aria-current={current === localHome ? 'page' : undefined}><Mark /><span>{profile.name}</span></a>
+      <nav id="main-nav" aria-label={chinese ? '主导航' : 'Main navigation'}>
         {nav.map(item => {
           const url = href(item.path);
-          const active = item.path ? current.startsWith(url) : current === url;
-          return <a href={url} aria-current={active ? 'page' : undefined}>{item.label}</a>;
+          return <a href={url} hreflang={chinese ? 'en' : undefined} aria-current={!chinese && active(url) ? 'page' : undefined}>{chinese ? (item.zh || item.label) : item.label}</a>;
         })}
+        <a class="mobile-contact" href={href('contact/')} hreflang={chinese ? 'en' : undefined} aria-current={active(href('contact/')) ? 'page' : undefined}>{chinese ? '联系' : 'Contact'}</a>
       </nav>
       <div class="header-actions">
-        <a class="language" href={lang === 'zh' ? home : href('zh/')} lang={lang === 'zh' ? 'en' : 'zh'} aria-label={lang === 'zh' ? 'English' : '中文概览'}>{lang === 'zh' ? 'EN' : '中文'}</a>
-        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.9 14.3A9 9 0 0 1 9.7 3.1 9 9 0 1 0 20.9 14.3Z"/></svg>
+        <a class="header-contact" href={href('contact/')} hreflang={chinese ? 'en' : undefined} aria-current={active(href('contact/')) ? 'page' : undefined}>{chinese ? '联系' : 'Contact'}</a>
+        <a class="language" href={chinese ? home : chineseHome} hreflang={chinese ? 'en' : 'zh-CN'} lang={chinese ? 'en' : 'zh-CN'} aria-label={chinese ? 'EN · English homepage' : '中文概览'}>{chinese ? 'EN' : '中文'}</a>
+        <button class="icon-button" id="theme-toggle" type="button" hidden aria-label={chinese ? '切换配色' : 'Switch color theme'}>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.9 14.3A9 9 0 0 1 9.7 3.1 9 9 0 1 0 20.9 14.3Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
         </button>
-        <a class="header-contact" href={href('contact/')}>Get in touch <span aria-hidden="true">→</span></a>
-        <button id="menu-toggle" class="icon-button menu-button" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+        <button id="menu-toggle" class="icon-button menu-button" type="button" aria-controls="main-nav" aria-expanded="false">{chinese ? '菜单' : 'Menu'}</button>
       </div>
     </div>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <footer class="site-footer"><div class="shell footer-row">
-    <a class="brand" href={home}><span class="monogram" aria-hidden="true">MW</span><span>{profile.name}</span></a>
-    <nav aria-label="More pages">
-      <a href={href('education/')}>Education</a><a href={href('certifications/')}>Certifications</a>
-      <a href={href('interests/')}>Interests</a><a href={href('contact/')}>Contact</a>
+    <a class="brand" href={localHome}><Mark /><span>{profile.name}</span></a>
+    <nav aria-label={chinese ? '更多页面' : 'More pages'}>
+      {footer.map(item => <a href={href(item.path)} hreflang={chinese ? 'en' : undefined} aria-current={active(href(item.path)) ? 'page' : undefined}>{chinese ? (item.zh || item.label) : item.label}</a>)}
     </nav>
     {profile.github && <a href={profile.github}>GitHub →</a>}
   </div></footer>
@@ -59,8 +119,18 @@ const current = Astro.url.pathname;
     const root = document.documentElement;
     const theme = document.querySelector<HTMLButtonElement>('#theme-toggle');
     const media = matchMedia('(prefers-color-scheme: dark)');
+    const chinese = root.lang === 'zh-CN';
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
-    const syncTheme = () => theme?.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+    const syncTheme = () => {
+      const label = isDark() ? (chinese ? '切换浅色模式' : 'Switch to light theme') : (chinese ? '切换深色模式' : 'Switch to dark theme');
+      theme?.setAttribute('aria-label', label);
+      theme?.setAttribute('title', label);
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
+        const dark = root.dataset.theme ? isDark() : meta.media.includes('dark');
+        meta.content = dark ? '#101010' : '#fafafa';
+      });
+    };
+    if (theme) theme.hidden = false;
     syncTheme();
     media.addEventListener('change', syncTheme);
     theme?.addEventListener('click', () => {
@@ -69,18 +139,20 @@ const current = Astro.url.pathname;
       try { localStorage.setItem('marlene-theme', next); } catch {}
       syncTheme();
     });
-    const menu = document.querySelector('#menu-toggle');
+    const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
     const nav = document.querySelector('#main-nav');
+    const mobile = matchMedia('(max-width: 900px)');
     const toggleMenu = (open: boolean) => {
       nav?.classList.toggle('is-open', open);
       menu?.setAttribute('aria-expanded', String(open));
     };
     root.classList.add('js');
     menu?.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    mobile.addEventListener('change', () => toggleMenu(false));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
         toggleMenu(false);
-        (menu as HTMLButtonElement).focus();
+        menu.focus();
       }
     });
   </script>

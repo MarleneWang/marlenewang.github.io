@@ -1,49 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
-import Expertise from '../components/Expertise.astro';
 import profile from '../data/profile.json';
-import { href, projects, articles } from '../data/site';
-const selected = (await projects()).slice(0, 3);
+import { articleCategory, articleDate, dateLabel, estimatedReadingTime, href, projects, articles } from '../data/site';
+import { experience } from '../data/records';
+const projectEntries = await projects();
+const featured = projectEntries.filter(entry => entry.data.featured);
+const selected = (featured.length ? featured : projectEntries).slice(0, 3);
 const recent = (await articles()).slice(0, 3);
+const heroSources = profile.heroImageVariants.map(item => `${href(item.path)} ${item.width}w`).join(', ');
+const expertise = [
+  ['Drilling & well construction', 'Well construction, drilling engineering, and well integrity.'],
+  ['Fluid mechanics & simulation', 'Multiphase flow, CFD–DEM coupling, and cuttings transport.'],
+  ['Engineering supervision', 'Technical incident analysis and the application of engineering methods.'],
+];
 ---
-<Base>
+<Base isProfile>
   <section class="shell hero">
     <div class="hero-copy">
-      <p class="overline hero-role"><span aria-hidden="true"></span>{profile.role}</p>
-      <h1>{profile.headline[0]}<br /><em>{profile.headline[1]}</em></h1>
+      <p class="overline hero-role">{profile.role}</p>
+      <h1>{profile.headline[0]} <em>{profile.headline[1]}</em></h1>
       <p class="lede">{profile.intro}</p>
       <div class="hero-actions">
         <a class="button primary" href={href('projects/')}>Explore projects <span aria-hidden="true">→</span></a>
-        <a class="button secondary" href={href('about/')}>About me</a>
+        <a class="text-link" href={href('about/')}>About me <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-social">
-        {profile.photo ? <img src={href(profile.photo)} alt={profile.photoAlt} width="34" height="34" /> : <span class="portrait-placeholder" role="img" aria-label="Personal portrait to be added">MW</span>}
-        {profile.github && <a href={profile.github}>GitHub →</a>}
-        {profile.linkedin && <a href={profile.linkedin}>LinkedIn →</a>}
-        {profile.email && <a href={`mailto:${profile.email}`}>Email →</a>}
-        <a href={href('contact/')}>Contact →</a>
-      </div>
+      {profile.photo && <a class="hero-portrait text-link" href={href('about/')}><img src={href(profile.photo)} alt={profile.photoAlt} width="40" height="40" loading="lazy" /><span>{profile.name}</span></a>}
     </div>
     <figure class="hero-photo">
-      <img src={href('images/drilling-rig.webp')} width="1200" height="800" alt="Illustrative land drilling rig at dusk" fetchpriority="high" />
-      <figcaption>Land drilling rig <span>Illustrative image</span></figcaption>
+      <img src={href(profile.heroImage)} srcset={heroSources || undefined}
+        sizes={heroSources ? '(max-width: 650px) calc(100vw - 2.5rem), 43vw' : undefined}
+        width="1200" height="800" alt={profile.heroImageAlt} fetchpriority="high" decoding="async" />
+      <figcaption>{profile.heroCaption}<span>{profile.heroImageCredit}</span></figcaption>
     </figure>
   </section>
-  <section class="focus-band">
-    <div class="shell">
-      <div class="section-heading"><div><p class="overline">Areas of practice</p><h2>Technical expertise</h2></div><a class="text-link" href={href('expertise/')}>View all expertise <span aria-hidden="true">→</span></a></div>
-      <Expertise compact />
+
+  <section class="shell home-section">
+    <div class="section-heading"><h2>Selected projects</h2><a class="text-link" href={href('projects/')}>All projects →</a></div>
+    <div class="editorial-list">
+      {selected.map(entry => <article class="editorial-row highlight-row">
+        {entry.data.image && <figure><img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} loading="lazy" decoding="async" /></figure>}
+        <p class="overline">{entry.data.category}{entry.data.example && ' / Illustrative study'}</p>
+        <h3><a href={href(`projects/${entry.id}/`)}>{entry.data.title} <span aria-hidden="true">→</span></a></h3>
+        <p>{entry.data.summary}</p>
+      </article>)}
+      {!selected.length && <p class="quiet">Project details will be added here.</p>}
     </div>
   </section>
+
   <section class="shell home-section">
-    <div class="section-heading"><h2>Projects</h2><a class="text-link" href={href('projects/')}>Browse all projects →</a></div>
-    {selected.length ? <div class="card-grid">{selected.map(entry => <article class="card">
-      <p class="overline">{entry.data.example ? 'Illustrative project' : entry.data.category}</p>
-      <h3><a href={href(`projects/${entry.id}/`)}>{entry.data.title}</a></h3><p>{entry.data.summary}</p>
-    </article>)}</div> : <p class="empty">Project details will be added here.</p>}
+    <div class="section-heading"><h2>Technical expertise</h2><a class="text-link" href={href('expertise/')}>Explore professional areas →</a></div>
+    <div class="editorial-list">{expertise.map(([heading, summary]) => <div class="editorial-row"><h3>{heading}</h3><p>{summary}</p></div>)}</div>
   </section>
-  <section class="shell home-section notes">
-    <div class="section-heading"><h2>Knowledge</h2><a class="text-link" href={href('knowledge/')}>Browse articles →</a></div>
-    {recent.map(entry => <a class="note-row" href={href(`knowledge/${entry.id}/`)}><span><span class="overline">{entry.data.example ? 'Sample article' : entry.data.category}</span><strong>{entry.data.title}</strong></span><span aria-hidden="true">→</span></a>)}
+
+  <section class="shell home-section">
+    <div class="section-heading"><h2>Professional experience</h2><a class="text-link" href={href('experience/')}>View career profile →</a></div>
+    <div class="editorial-list">
+      {experience.length ? experience.slice(0, 2).map(entry => <article class="editorial-row">
+        {entry.period && <p class="overline">{entry.period}</p>}
+        <h3>{entry.title}</h3>
+        {entry.organization && <p>{entry.organization}</p>}
+      </article>) : <p class="lede">Professional focus includes drilling engineering, well construction, engineering supervision, and the application of engineering methods.</p>}
+    </div>
+  </section>
+
+  <section class="shell home-section">
+    <div class="section-heading"><h2>Recent articles</h2><a class="text-link" href={href('knowledge/')}>Knowledge archive →</a></div>
+    <div class="editorial-list">{recent.map(entry => <article class="editorial-row">
+      <p class="overline">{articleCategory(entry.data.category)}{entry.data.example && ' / Sample article'}</p>
+      <h3><a href={href(`knowledge/${entry.id}/`)}>{entry.data.title} <span aria-hidden="true">→</span></a></h3>
+      <p><time datetime={articleDate(entry.data.date)}>{dateLabel(entry.data.date)}</time> · {estimatedReadingTime(entry.body)} min read</p>
+    </article>)}</div>
+  </section>
+
+  <section class="contact-section">
+    <div class="shell home-section">
+      <div class="section-heading"><h2>Contact</h2><a class="text-link" href={href('contact/')}>Contact details →</a></div>
+      <div class="editorial-list">
+        <p class="lede">For professional inquiries about drilling engineering, fluid mechanics, or computational simulation.</p>
+        <p class="profile-links">
+          {profile.email && <a class="text-link" href={`mailto:${profile.email}`}>Email →</a>}
+          {profile.linkedin && <a class="text-link" href={profile.linkedin}>LinkedIn →</a>}
+          {profile.github && <a class="text-link" href={profile.github}>GitHub →</a>}
+        </p>
+      </div>
+    </div>
   </section>
 </Base>
