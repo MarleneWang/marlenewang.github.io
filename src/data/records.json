@@ -7,7 +7,25 @@
   "certifications": [],
   "interests": [
     {"title":"Photography","gallery":[]},
-    {"title":"Travel","gallery":[]},
+    {
+      "title": "Travel",
+      "gallery": [
+        {
+          "image": "images/travel-lakeside.webp",
+          "alt": "Lakeside portrait with a forested mountain backdrop",
+          "caption": "A mountain lake",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "image": "images/travel-giza.webp",
+          "alt": "Portrait in front of the Great Sphinx and a pyramid at Giza",
+          "caption": "Giza, Egypt",
+          "width": 960,
+          "height": 1280
+        }
+      ]
+    },
     {"title":"Sports"},
     {"title":"Personal Projects"},
     {"title":"Other Interests"}

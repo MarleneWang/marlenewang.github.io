@@ -10,9 +10,9 @@ const entries = interests.filter(entry => entry.description || entry.image || en
     {entry.image && <img src={href(entry.image)} alt={entry.alt || ''} loading="lazy" decoding="async" />}
     <h2>{entry.page ? <a href={href(entry.page)}>{entry.title}</a> : entry.title}</h2>
     {entry.description && <p>{entry.description}</p>}
-    {entry.gallery?.map(item => <figure>
-      <img src={href(item.image)} alt={item.alt} loading="lazy" decoding="async" />
+    {!!entry.gallery?.length && <div class="interest-gallery">{entry.gallery.map(item => <figure>
+      <img src={href(item.image)} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
       {item.caption && <figcaption>{item.caption}</figcaption>}
-    </figure>)}
+    </figure>)}</div>}
   </section>)}</div> : <p class="empty">Personal galleries and notes are pending publication.</p>}
 </Page>

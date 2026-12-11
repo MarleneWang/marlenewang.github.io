@@ -15,9 +15,14 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
 <Base isProfile>
   <div class="shell home-layout">
     <aside class="home-profile" aria-label="Personal profile">
-      {profile.photo && <figure class="portrait"><img src={href(profile.photo)} alt={profile.photoAlt} decoding="async" /></figure>}
-      <h1>{profile.name}</h1>
-      <p class="profile-role">{profile.role}</p>
+      <div class="profile-identity">
+        {profile.photo && <figure class="portrait"><img src={href(profile.photo)} alt={profile.photoAlt}
+          width={profile.photoWidth} height={profile.photoHeight} decoding="async" /></figure>}
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="profile-role">{profile.role}</p>
+        </div>
+      </div>
 
       {profile.interests.length > 0 && <section class="profile-focus">
         <h2>Professional focus</h2>
@@ -34,6 +39,7 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
         {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
         {profile.github && <a href={profile.github}>GitHub</a>}
         <a href={href('contact/')}>Contact</a>
+        <a href={href('interests/')}>Personal interests</a>
       </nav>
     </aside>
 

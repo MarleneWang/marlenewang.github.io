@@ -6,7 +6,7 @@
     "Understanding flow."
   ],
   "intro": "I’m Marlene Wang. My professional interests span drilling engineering, well construction, engineering supervision, and computational fluid dynamics.",
-  "photo": "",
+  "photo": "images/marlene-wang.webp",
   "photoAlt": "Portrait of Marlene Wang",
   "email": "",
   "linkedin": "",
@@ -44,5 +44,7 @@
       "width": 820
     }
   ],
-  "showIntroImage": false
+  "showIntroImage": false,
+  "photoWidth": 720,
+  "photoHeight": 960
 }

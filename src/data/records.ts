@@ -46,7 +46,7 @@ type Interest = {
   image?: string;
   alt?: string;
   page?: string;
-  gallery?: { image: string; alt: string; caption?: string }[];
+  gallery?: { image: string; alt: string; caption?: string; width?: number; height?: number }[];
 };
 
 export const experience = data.experience as TimelineEntry[];
