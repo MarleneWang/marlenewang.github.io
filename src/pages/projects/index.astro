@@ -12,7 +12,7 @@ const entries = await projects();
       {items.length ? <div class="card-grid">{items.map(entry => <article class="card">
         {entry.data.image && <img class="card-image" src={href(entry.data.image)} alt={entry.data.imageAlt || ''} loading="lazy" />}
         {entry.data.example && <p class="overline">Illustrative project</p>}
-        <h3><a href={href(`projects/${entry.id}/`)}>{entry.data.title} ↗</a></h3><p>{entry.data.summary}</p>
+        <h3><a href={href(`projects/${entry.id}/`)}>{entry.data.title} →</a></h3><p>{entry.data.summary}</p>
       </article>)}</div> : <p class="empty">Projects to be added.</p>}
     </section>;
   })}

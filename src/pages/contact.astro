@@ -4,8 +4,8 @@ import profile from '../data/profile.json';
 import { href } from '../data/site';
 const methods = [
   { label: 'Email', url: profile.email && `mailto:${profile.email}`, text: profile.email },
-  { label: 'LinkedIn', url: profile.linkedin, text: 'Open LinkedIn profile ↗' },
-  { label: 'GitHub', url: profile.github, text: 'Open GitHub profile ↗' },
+  { label: 'LinkedIn', url: profile.linkedin, text: 'Open LinkedIn profile →' },
+  { label: 'GitHub', url: profile.github, text: 'Open GitHub profile →' },
   { label: 'Résumé', url: profile.resume && href(profile.resume), text: 'Download résumé ↓', download: true },
 ];
 ---

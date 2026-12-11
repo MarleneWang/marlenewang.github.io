@@ -16,7 +16,7 @@ const tags = [...new Set(entries.flatMap(({ data }) => data.tags))].sort();
     {entries.map(entry => <article class="article-list-item" data-article data-category={entry.data.category} data-tags={JSON.stringify(entry.data.tags)}
       data-search={[entry.data.title, entry.data.summary, entry.data.category, ...entry.data.tags, entry.body].join(' ').toLocaleLowerCase()}>
       <p class="overline">{entry.data.category}{entry.data.example && ' · Sample article'}</p>
-      <h2><a href={href(`knowledge/${entry.id}/`)}>{entry.data.title} ↗</a></h2>
+      <h2><a href={href(`knowledge/${entry.id}/`)}>{entry.data.title} →</a></h2>
       <p>{entry.data.summary}</p>
       <ul class="tags">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
     </article>)}

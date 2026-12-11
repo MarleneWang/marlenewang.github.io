@@ -9,6 +9,6 @@ type Entry = {title: string; organization?: string; period?: string; description
     <p>{entry.organization || 'Organization to be added'}</p>
     {entry.description && <p>{entry.description}</p>}
     {!!entry.details?.length && <ul>{entry.details.map(detail => <li>{detail}</li>)}</ul>}
-    {entry.url && <a class="text-link" href={entry.url}>View credential ↗</a>}
+    {entry.url && <a class="text-link" href={entry.url}>View credential →</a>}
   </li>)}
 </ol> : <div class="empty">{empty}</div>}
