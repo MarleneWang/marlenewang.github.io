@@ -21,7 +21,7 @@
     "Connecting field engineering with the modeling of multiphase flow"
   ],
   "socialImage": "images/social-cover.jpg",
-  "socialImageAlt": "Marlene Wang — Engineering wells. Understanding flow. Beside an illustrative drilling rig.",
+  "socialImageAlt": "Marlene Wang — Petroleum engineering and fluid mechanics",
   "socialImageWidth": 1200,
   "socialImageHeight": 630,
   "heroImage": "images/drilling-rig.webp",
@@ -43,5 +43,6 @@
       "path": "images/drilling-rig-820.webp",
       "width": 820
     }
-  ]
+  ],
+  "showIntroImage": false
 }

@@ -12,6 +12,7 @@ const available = kind === 'experience' && records.some(entry => entry.projects?
     const details = [
       { label: kind === 'education' ? 'Details' : 'Responsibilities', items: entry.responsibilities || entry.details },
       { label: 'Engineering practice', items: entry.practice },
+      { label: 'Technical focus', items: entry.focus },
       { label: 'Technical contributions', items: entry.contributions },
     ].filter(group => group.items?.length);
     return <li>
@@ -27,6 +28,10 @@ const available = kind === 'experience' && records.some(entry => entry.projects?
         {details.length > 0 && <dl class="entry-details">{details.map(group => <>
           <dt>{group.label}</dt><dd><ul>{group.items?.map(item => <li>{item}</li>)}</ul></dd>
         </>)}</dl>}
+        {entry.photo && <figure class="entry-image">
+          <img src={href(entry.photo.path)} alt={entry.photo.alt} loading="lazy" decoding="async" />
+          {entry.photo.caption && <figcaption>{entry.photo.caption}</figcaption>}
+        </figure>}
         {related.length > 0 && <dl class="entry-details"><dt>Related projects</dt><dd><ul>{related.map(project =>
           <li><a class="text-link" href={href(`projects/${project.id}/`)}>{project.data.title}</a></li>
         )}</ul></dd></dl>}

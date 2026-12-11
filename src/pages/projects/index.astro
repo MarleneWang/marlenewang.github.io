@@ -1,6 +1,7 @@
 ---
+import ProjectRow from '../../components/ProjectRow.astro';
 import Page from '../../layouts/Page.astro';
-import { categories, href, projects } from '../../data/site';
+import { categories, projects } from '../../data/site';
 const entries = await projects();
 ---
 <Page title="Projects" intro="Engineering, research, computational simulation, and independent work.">
@@ -12,18 +13,7 @@ const entries = await projects();
     <p id="project-status" class="search-status" aria-live="polite" hidden></p>
   </>}
   <div>
-    {entries.map(entry => <article class="archive-row" data-project-category={entry.data.category}>
-      <div class="archive-meta">
-        <p class="overline">{entry.data.category}</p>
-        {entry.data.example && <span>Illustrative study</span>}
-      </div>
-      <div>
-        {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} loading="lazy" decoding="async" />}
-        <h2><a href={href(`projects/${entry.id}/`)}>{entry.data.title} <span aria-hidden="true">→</span></a></h2>
-        <p>{entry.data.summary}</p>
-        {entry.data.topics.length > 0 && <ul class="tags" aria-label="Project topics">{entry.data.topics.map(topic => <li>{topic}</li>)}</ul>}
-      </div>
-    </article>)}
+    {entries.map(entry => <ProjectRow entry={entry} />)}
   </div>
   {!entries.length && <p class="empty">Projects are pending publication.</p>}
 </Page>

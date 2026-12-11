@@ -27,14 +27,14 @@ npm run preview
 
 | 内容 | 文件或目录 | 编辑方法 |
 | --- | --- | --- |
-| 全站配色与尺寸 | `src/styles/tokens.css` | 修改颜色变量。每个 `light-dark()` 先写浅色值，再写深色值。此文件也集中管理字号、间距、字号层级和边线。 |
-| 全站中英文字体 | `src/styles/tokens.css` | 修改 `--serif`、`--sans`、`--mono`。当前使用系统字体。添加自托管字体时，请核对字体许可证并优先使用 WOFF2。 |
+| 全站配色与尺寸 | `src/styles/tokens.css` | 修改 `--paper`（页面底色）、`--panel`（内容底色）和 `--reading-surface`（文章阅读区）。`--accent` 管理紫色重点，`--link` 管理链接色。每个 `light-dark()` 先写浅色值，再写深色值。同文件的 `--profile-column`、`--content-padding` 和字号变量控制布局密度。 |
+| 全站中英文字体 | `src/styles/tokens.css` | 修改 `--sans` 和 `--mono`。当前使用系统字体。添加自托管字体时，请核对字体许可证并优先使用 WOFF2。 |
 | 页面布局 | `src/styles/site.css` | 首页网格、文章排版、手机断点、键盘焦点和动效设置。 |
 | 姓名、简介、兴趣与发展方向 | `src/data/profile.json` | 编辑 `name`、`role`、`intro`、`about`、`interests`、`learning`、`directions`。将学习中的方向放入 `learning`。 |
-| 头像、封面、社交分享图 | `src/data/profile.json`、`public/images/` | 分别填写 `photo`、`heroImage`、`socialImage` 和对应的替代文本。分享图建议使用 1200 × 630 像素，请同步填写尺寸。更换首页配图时，请同时更新或清空 `heroImageVariants` 响应式图片数组。首页配图的说明和署名使用 `heroCaption` 与 `heroImageCredit`。 |
+| 头像、封面、社交分享图 | `src/data/profile.json`、`public/images/` | 分别填写 `photo`、`heroImage`、`socialImage` 和对应的替代文本。分享图建议使用 1200 × 630 像素，请同步填写尺寸。`photo` 留空时首页不生成头像区域。使用可公开的工程照片时，填写 `heroImage`，将 `showIntroImage` 设为 `true`，并更新或清空 `heroImageVariants`。照片与技术图按原色呈现。用 `heroCaption` 与 `heroImageCredit` 标注画面和来源。 |
 | MW 标识与 Favicon | `src/components/Mark.astro`、`public/images/mark.svg` | 分别用于导航与浏览器标签页。 |
 | 工作经历、学历、技能、证书、兴趣 | `src/data/records.json` | 编辑对应数组，按希望展示的顺序排列。 |
-| 首页精选内容 | `src/pages/index.astro`、`src/content/projects/` | 首页只展示少量摘选。用项目的 `featured: true` 设置精选。 |
+| 首页精选内容 | `src/pages/index.astro`、`src/content/projects/` | 首页左侧读取个人资料，右侧汇总履历、项目、研究方向和近期文章。用项目的 `featured: true` 设置精选。 |
 | 项目及文章 | `src/content/projects/`、`src/content/articles/` | 每个 Markdown 文件独立成页，文件名决定网址。 |
 | 在线 CV、联系方式 | `src/pages/cv.astro`、`src/data/profile.json` | CV 复用公开资料和教育记录。填写 `email`、`linkedin` 或 `github` 后，相应入口才会显示。 |
 | 主导航与页脚 | `src/data/navigation.json`、`src/layouts/Base.astro` | 新主导航项示例 `{"label":"Resources","zh":"资源","path":"resources/"}`。次要栏目放在页脚。 |
@@ -45,7 +45,7 @@ npm run preview
 
 ## 职业档案
 
-- 工作经历在 `experience` 中录入。用 `title` 填岗位、`organization` 填组织、`period` 填起止时间、`location` 填地点。`responsibilities`、`practice`、`contributions` 分别接受字符串数组。`projects` 引用已发布项目的文件名。例如 `["cuttings-transport"]`。
+- 工作经历在 `experience` 中录入。用 `title` 填岗位、`organization` 填组织、`period` 填起止时间、`location` 填地点。`responsibilities`、`practice`、`contributions` 分别接受字符串数组。`focus` 可填写技术方向数组。可选的 `photo` 对象支持 `path`、`alt`、`caption`，用于公开的工作照片。`projects` 引用已发布项目的文件名。例如 `["cuttings-transport"]`。
 - 学历在 `education` 中录入。除 `title`、`organization` 和 `period` 外，可以填写 `location`、`status`、`description` 和 `details`。
 - 技能在 `expertise[].skills` 中录入，可以使用短文本，也可以使用对象。例如 `{"name":"CFD–DEM Coupling","projects":["cuttings-transport"]}`。还可以填写 `articles` 和 `credentials`。可选的 `status` 用于区分 `Professional focus`、`Currently learning`、`Future direction`。
 - 证书在 `certifications` 中录入。用 `id` 填稳定页面锚点，`title` 填证书名称，`organization` 填签发机构，`issueDate` 和 `expiryDate` 使用 `YYYY-MM-DD`，`url` 填公开验证链接，`skills` 填相关技能名称。只有 `showCredentialId: true` 时才在网页显示 `credentialId`。如果编号不适合公开，请直接留空。
@@ -58,7 +58,7 @@ npm run preview
 
 文章填写 `title`、`summary`、`category` 和 `date`，可选 `updated`（不早于发布日期）。预设分类包括 Drilling Engineering、Well Construction、Well Integrity、Fluid Mechanics、Computational Simulation、Engineering Technology 和 Professional Development。标签使用 `tags: [Fluid mechanics, Cuttings transport]`，目录从二级和三级标题生成，阅读时间按正文估算。文章之间会根据共享标签、分类和 `relatedArticles` 推荐，也可通过 `relatedProjects` 指定相关项目。
 
-正文支持 GFM 表格、代码块、行内 `$...$` 与块级 `$$...$$` 公式。流程图和图表可导出成优化的 SVG 或 WebP，像普通图片一样插入，并提供清楚的替代文本。公开图片放到 `public/images/`，尽量使用 WebP，标注其性质与来源。项目封面使用 `image: images/example.webp` 和 `imageAlt`。正文使用公开目录图片时，从页面最终地址计算相对路径，例如 `/projects/my-project/` 中可使用 `<img src="../../images/example.webp" alt="…" width="1200" height="800" loading="lazy">`。
+正文支持 GFM 表格、代码块、行内 `$...$` 与块级 `$$...$$` 公式。流程图和图表可导出成优化的 SVG 或 WebP，像普通图片一样插入，并提供清楚的替代文本。公开图片放到 `public/images/`，尽量使用 WebP，标注其性质与来源。项目封面使用 `image: images/example.webp` 和 `imageAlt`。列表专用缩略图可用 `thumbnail: {path: images/diagram.svg, alt: "结构示意图", caption: "图注"}`，详情页中的图表继续在 Markdown 正文管理。正文使用公开目录图片时，从页面最终地址计算相对路径，例如 `/projects/my-project/` 中可使用 `<img src="../../images/example.webp" alt="…" width="1200" height="800" loading="lazy">`。
 
 ## 隐私
 

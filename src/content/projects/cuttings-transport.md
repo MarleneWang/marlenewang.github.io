@@ -4,6 +4,10 @@ summary: A CFD–DEM study outline for examining fluid–particle interactions a
 category: Computational Simulation
 example: true
 featured: true
+thumbnail:
+  path: images/annulus-schematic.svg
+  alt: Diagram of the flow region between the inner pipe and outer wall
+  caption: Concentric annulus cross-section
 topics: [CFD–DEM Coupling, Cuttings Transport, Deviated Wells, Multiphase Flow]
 relatedArticles: [annular-velocity]
 ---

@@ -10,6 +10,8 @@ export type TimelineEntry = {
   details?: string[];
   responsibilities?: string[];
   practice?: string[];
+  focus?: string[];
+  photo?: { path: string; alt: string; caption?: string };
   contributions?: string[];
   projects?: string[];
   url?: string;

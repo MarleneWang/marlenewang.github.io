@@ -10,6 +10,7 @@ export const collections = {
       category: z.enum(['Engineering Projects', 'Research Projects', 'Computational Simulation', 'Independent Projects']),
       image: z.string().optional(),
       imageAlt: z.string().optional(),
+      thumbnail: z.object({ path: z.string(), alt: z.string(), caption: z.string().optional() }).optional(),
       example: z.boolean().default(false),
       featured: z.boolean().default(false),
       topics: z.array(z.string()).default([]),

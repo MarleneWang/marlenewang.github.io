@@ -51,8 +51,8 @@ const structured = JSON.stringify({
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#e8e9ed" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#20252c" media="(prefers-color-scheme: dark)" />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical.href} />
   {localized && <>
@@ -126,8 +126,8 @@ const structured = JSON.stringify({
       theme?.setAttribute('aria-label', label);
       theme?.setAttribute('title', label);
       document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
-        const dark = root.dataset.theme ? isDark() : meta.media.includes('dark');
-        meta.content = dark ? '#101010' : '#fafafa';
+        if (!meta.dataset.defaultColor) meta.dataset.defaultColor = meta.content;
+        meta.content = root.dataset.theme ? getComputedStyle(document.body).backgroundColor : meta.dataset.defaultColor;
       });
     };
     if (theme) theme.hidden = false;

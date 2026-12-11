@@ -18,7 +18,7 @@ const articleLinks = allArticles.filter(item => entry.data.relatedArticles.inclu
     <span class="overline">{entry.data.category}</span>
     {entry.data.example && <span>Illustrative study outline</span>}
   </div>
-  <article class="prose">
+  <article class="prose project-prose">
     {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} decoding="async" />}
     <Content />
     {entry.data.attachments.length > 0 && <>

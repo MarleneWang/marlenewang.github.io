@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href } from '../data/site';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  compact?: boolean;
+}
+const { entry, compact = false } = Astro.props;
+const { data } = entry;
+const image = data.thumbnail?.path ?? data.image;
+const alt = data.thumbnail?.alt ?? data.imageAlt ?? '';
+const Heading = compact ? 'h3' : 'h2';
+---
+<article class:list={['project-row', { 'has-media': !!image }]} data-project-category={data.category}>
+  {image && <figure class="project-media">
+    <img src={href(image)} alt={alt} loading="lazy" decoding="async" />
+    {data.thumbnail?.caption && <figcaption>{data.thumbnail.caption}</figcaption>}
+  </figure>}
+  <div>
+    <p class="overline">{data.category}{data.example && ' · Illustrative study'}</p>
+    <Heading><a href={href(`projects/${entry.id}/`)}>{data.title}</a></Heading>
+    <p class="summary">{data.summary}</p>
+    {!compact && data.topics.length > 0 && <ul class="tags" aria-label="Project topics">{data.topics.map(topic => <li>{topic}</li>)}</ul>}
+  </div>
+</article>
