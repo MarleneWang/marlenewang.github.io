@@ -1,58 +1,50 @@
 ---
 title: Cuttings transport in an inclined annulus
-summary: A CFD–DEM study outline for examining fluid–particle interactions and cuttings bed formation in deviated wells.
+summary: Master’s research in fluid mechanics on cuttings transport and bed formation in deviated wells using coupled CFD and discrete element modeling.
 category: Computational Simulation
-example: true
 featured: true
 thumbnail:
   path: images/annulus-schematic.svg
   alt: Diagram of the flow region between the inner pipe and outer wall
   caption: Concentric annulus cross-section
-topics: [CFD–DEM Coupling, Cuttings Transport, Deviated Wells, Multiphase Flow]
+topics: [CFD–DEM Coupling, Cuttings Transport, Deviated Wells, Solid–Fluid Two-Phase Flow]
 relatedArticles: [annular-velocity]
 ---
 
-## Project overview
+## Research background
 
-This illustrative case outlines a possible CFD–DEM study for an inclined wellbore annulus. Project scope, personal responsibilities, and results are pending confirmation.
+This project grew out of my master’s research in fluid mechanics. In deviated wells, cuttings can accumulate along the low side of the annulus. The interaction between the circulating fluid and the particles helps explain how beds form and move.
 
-## Background and engineering problem
+## Research objectives
 
-In deviated wells, cuttings can settle along the low side of the annulus. Bulk circulation velocity provides a useful reference, while local flow, particle properties, and well inclination also influence the formation and movement of a bed.
-
-## Objectives
-
-- Examine how annular velocity and inclination could influence the distribution of cuttings.
-- Identify suitable indicators for comparing bed formation and transport across modeled conditions.
+The research focuses on understanding cuttings transport and cuttings bed formation in inclined wellbores, with particular attention to the interaction between the fluid and solid phases.
 
 ## Methodology
 
-A prospective model could pair a CFD representation of the drilling fluid with a discrete element model of the cuttings. Candidate inputs and outputs are outlined below.
+The computational approach couples **ANSYS Fluent** for the fluid phase with **Altair EDEM** for the particles. CFD–DEM allows the flow field and particle motion to interact in the same model.
 
-| Model input | How it could be represented |
+## Numerical model
+
+A reference quantity for concentric annular flow is its cross-sectional average velocity. For volumetric flow rate $Q$ and outer and inner diameters $D_o$ and $D_i$, respectively,
+
+$$
+U = \frac{4Q}{\pi(D_o^2-D_i^2)}.
+$$
+
+| Model component | Role in the analysis |
 | --- | --- |
-| Annular geometry | Inner and outer boundaries, inclination, and eccentricity |
-| Particle size | A distribution based on documented study assumptions |
-| Fluid properties | Density and an appropriate rheology model |
-| Output measures | Bed height, solids concentration, and pressure drop |
+| Annular geometry | Defines the flow passage and the orientation of the wellbore |
+| Fluid phase | Represents the flow carrying the cuttings |
+| Solid phase | Represents individual particles and their contacts |
+| Coupling | Accounts for interaction between the phases |
 
-For a concentric annulus, flow rate $Q$ and diameters $D_o$ and $D_i$ give a bulk reference velocity.
-
-$$
-U = \frac{4Q}{\pi(D_o^2-D_i^2)}
-$$
-
-## Tools and technologies
-
-- **ANSYS Fluent** for the fluid phase.
-- **Altair EDEM** for particle contacts and motion.
-- **CFD–DEM coupling** to study fluid–particle interaction in multiphase flow.
+<!-- Add the confirmed Simulation Setup, Results and Discussion, and My Contributions sections here. Publish numerical values and figures after confirming what may be shared. -->
 
 ## Technical figure
 
 <figure class="technical-figure">
-  <img src="../../images/annulus-schematic.svg" alt="Concentric annulus cross-section showing the outer wall, the inner wall, and the flow region between them" width="640" height="380" loading="lazy" decoding="async">
-  <figcaption>Concentric geometry schematic. Dimensions and operating conditions are omitted.</figcaption>
+  <img src="../../images/annulus-schematic.svg" alt="Concentric annulus cross-section showing the outer boundary, the inner boundary, and the flow region between them" width="640" height="380" loading="lazy" decoding="async">
+  <figcaption>Reference geometry schematic. Dimensions and operating conditions are omitted.</figcaption>
 </figure>
 
 ## References

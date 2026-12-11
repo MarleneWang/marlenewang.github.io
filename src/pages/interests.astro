@@ -1,18 +1,47 @@
 ---
 import Page from '../layouts/Page.astro';
-import { interests } from '../data/records';
+import { community, interests } from '../data/records';
+import profile from '../data/profile.json';
 import { href } from '../data/site';
 
 const entries = interests.filter(entry => entry.description || entry.image || entry.page || entry.gallery?.length);
+const sections = [
+  { title: 'Travel & photography', entries: entries.filter(entry => ['Travel', 'Photography'].includes(entry.title)) },
+  { title: 'Sports & exploration', entries: entries.filter(entry => ['Sports', 'Sports & Exploration'].includes(entry.title)) },
+  { title: 'Personal projects & other interests', entries: entries.filter(entry =>
+    !['Travel', 'Photography', 'Sports', 'Sports & Exploration'].includes(entry.title)) },
+];
 ---
-<Page title="Personal interests" intro="Photography, travel, and personal projects.">
-  {entries.length > 0 ? <div class="interest-list">{entries.map(entry => <section class="interest-entry">
-    {entry.image && <img src={href(entry.image)} alt={entry.alt || ''} loading="lazy" decoding="async" />}
-    <h2>{entry.page ? <a href={href(entry.page)}>{entry.title}</a> : entry.title}</h2>
-    {entry.description && <p>{entry.description}</p>}
-    {!!entry.gallery?.length && <div class="interest-gallery">{entry.gallery.map(item => <figure>
-      <img src={href(item.image)} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
-      {item.caption && <figcaption>{item.caption}</figcaption>}
-    </figure>)}</div>}
-  </section>)}</div> : <p class="empty">Personal galleries and notes are pending publication.</p>}
+<Page title="Beyond Engineering" intro="Personal values, community interests, and travel.">
+  <section class="prose">
+    <h2>Purpose & values</h2>
+    {profile.values.en.map(paragraph => <p>{paragraph}</p>)}
+    <p>{profile.communityInterest.en}</p>
+  </section>
+
+  {community.length > 0 && <section class="career-section">
+    <h2>Community & impact</h2>
+    <div class="interest-list">{community.map(entry => <article class="interest-entry">
+      <p class="overline">{entry.category}</p>
+      <h3>{entry.title}</h3>
+      {(entry.organization || entry.period) && <p class="quiet">{[entry.organization, entry.period].filter(Boolean).join(' · ')}</p>}
+      {entry.role && <p>{entry.role}</p>}
+      {entry.contribution && <p>{entry.contribution}</p>}
+      {!!entry.credentials?.length && <ul>{entry.credentials.map(credential => <li>{credential}</li>)}</ul>}
+      {entry.image && <img src={href(entry.image)} alt={entry.alt || ''} loading="lazy" decoding="async" />}
+    </article>)}</div>
+  </section>}
+
+  {sections.filter(section => section.entries.length > 0).map(section => <section class="career-section">
+    <h2>{section.title}</h2>
+    <div class="interest-list">{section.entries.map(entry => <div>
+      {(entry.page || section.entries.length > 1) && <h3>{entry.page ? <a href={href(entry.page)}>{entry.title}</a> : entry.title}</h3>}
+      {entry.description && <p>{entry.description}</p>}
+      {entry.image && <img src={href(entry.image)} alt={entry.alt || ''} loading="lazy" decoding="async" />}
+      {!!entry.gallery?.length && <div class="interest-gallery">{entry.gallery.map(item => <figure>
+        <img src={href(item.image)} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+        {item.caption && <figcaption>{item.caption}</figcaption>}
+      </figure>)}</div>}
+    </div>)}</div>
+  </section>)}
 </Page>

@@ -1,0 +1,20 @@
+---
+import type { FieldImage } from '../data/field';
+import { href } from '../data/site';
+
+interface Props { photo: FieldImage; featured?: boolean; }
+const { photo, featured = false } = Astro.props;
+const srcset = photo.variants?.map(variant => `${href(variant.path)} ${variant.width}w`).join(', ');
+---
+<figure class="field-photo">
+  <a class="field-image-link" href={href(photo.path)} data-field-zoom aria-label={`View full image: ${photo.alt}`}>
+    <img src={href(photo.thumbnail || photo.path)} srcset={srcset}
+      sizes={srcset ? (featured ? '(max-width: 650px) 80vw, 340px' : '(max-width: 500px) 90vw, (max-width: 900px) 44vw, 330px') : undefined}
+      width={photo.width} height={photo.height} alt={photo.alt}
+      loading={featured ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+  {(photo.caption || photo.captionZh) && <figcaption>
+    {photo.caption}
+    {photo.captionZh && <span lang="zh-CN">{photo.captionZh}</span>}
+  </figcaption>}
+</figure>

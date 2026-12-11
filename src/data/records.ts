@@ -3,6 +3,8 @@ import data from './records.json';
 export type TimelineEntry = {
   title: string;
   organization?: string;
+  department?: string;
+  sector?: string;
   period?: string;
   location?: string;
   description?: string;
@@ -14,6 +16,7 @@ export type TimelineEntry = {
   photo?: { path: string; alt: string; caption?: string };
   contributions?: string[];
   projects?: string[];
+  articles?: string[];
   url?: string;
 };
 
@@ -49,6 +52,22 @@ type Interest = {
   gallery?: { image: string; alt: string; caption?: string; width?: number; height?: number }[];
 };
 
+type CommunityRecord = {
+  title: string;
+  category: string;
+  organization?: string;
+  period?: string;
+  role?: string;
+  credentials?: string[];
+  contribution?: string;
+  image?: string;
+  alt?: string;
+  status: 'planned' | 'completed';
+  public: boolean;
+};
+
+export const community = (data.community as CommunityRecord[])
+  .filter(entry => entry.status === 'completed' && entry.public === true);
 export const experience = data.experience as TimelineEntry[];
 export const education = data.education as TimelineEntry[];
 export const credentials = data.certifications as Credential[];

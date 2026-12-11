@@ -1,16 +1,21 @@
 ---
 import Page from '../../layouts/Page.astro';
+import profile from '../../data/profile.json';
 import { href } from '../../data/site';
 ---
 <Page title="职业主页" intro="Marlene Wang · 石油工程与流体力学" lang="zh-CN" isProfile>
   <div class="prose">
-    <p>我的专业方向包括钻井工程、井筒建造、工程监督和计算流体力学。我关注现场工程决策与流动机理之间的联系，包括井筒完整性、技术事件分析、岩屑运移及 CFD–DEM 耦合。</p>
+    <p>我在中国石化（SINOPEC）从事油气勘探相关工作，专业方向包括钻井工程、井筒工程、工程监督和计算流体力学。我关注现场工程决策与流动机理之间的联系，包括井筒完整性、技术事件分析、岩屑运移及 CFD–DEM 耦合。</p>
     <h2>项目与技术文章</h2>
-    <p>岩屑运移示例以斜井环空为背景，介绍如何用 CFD–DEM 研究流体与颗粒相互作用。英文项目页提供研究框架，技术文章介绍环空流速的计算。</p>
+    <p>我的流体力学硕士研究聚焦斜井环空岩屑运移与岩屑床形成，采用 CFD–DEM 耦合研究流体和颗粒的相互作用。英文项目页介绍研究背景与方法，技术文章介绍环空流速的计算。</p>
     <ul>
-      <li><a href={href('projects/cuttings-transport/')} hreflang="en">斜井环空岩屑运移示例</a></li>
+      <li><a href={href('projects/cuttings-transport/')} hreflang="en">斜井环空岩屑运移研究</a></li>
       <li><a href={href('knowledge/annular-velocity/')} hreflang="en">环空流速与岩屑运移</a></li>
     </ul>
+    <h2 id="values">个人理念</h2>
+    {profile.values.zh.map(paragraph => <p>{paragraph}</p>)}
+    <p>{profile.communityInterest.zh}</p>
+    <p><a href={href('interests/')} hreflang="en">工程之外（英文）</a></p>
     <h2>职业档案</h2>
     <p>目前档案的详细内容以英文发布。</p>
     <div class="profile-links">

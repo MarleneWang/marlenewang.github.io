@@ -1,24 +1,23 @@
 {
   "name": "Marlene Wang",
-  "role": "Petroleum Engineering · Fluid Mechanics",
+  "role": "Oil & Gas Exploration · Engineering Supervision",
   "headline": [
     "Engineering wells.",
     "Understanding flow."
   ],
-  "intro": "I’m Marlene Wang. My professional interests span drilling engineering, well construction, engineering supervision, and computational fluid dynamics.",
-  "photo": "images/marlene-wang.webp",
-  "photoAlt": "Portrait of Marlene Wang",
+  "intro": "Marlene Wang’s background includes oil and gas exploration at SINOPEC, petroleum engineering, and master’s research in fluid mechanics.",
+  "photo": "images/travel-lakeside.webp",
+  "photoAlt": "Marlene Wang by a forested mountain lake in Jiuzhaigou",
   "email": "",
   "linkedin": "",
   "github": "https://github.com/MarleneWang",
   "resume": "",
   "about": [
-    "My background spans petroleum engineering, fluid mechanics, drilling engineering, engineering supervision, and computational fluid dynamics.",
-    "I’m interested in the relationship between well construction in the field and the flow physics that inform engineering decisions. My technical interests include well integrity, incident analysis, cuttings transport, and CFD–DEM coupling."
+    "My professional background includes oil and gas exploration at SINOPEC. My professional focus includes engineering supervision, drilling and well engineering, and technical analysis of production incidents.",
+    "My master’s research in fluid mechanics focused on cuttings transport and cuttings bed formation in inclined wellbores using CFD–DEM coupling. I am interested in how flow physics can inform decisions in field engineering."
   ],
   "directions": [
-    "Technology research and application",
-    "Connecting field engineering with the modeling of multiphase flow"
+    "Connecting technical analysis and fluid mechanics with engineering practice"
   ],
   "socialImage": "images/social-cover.jpg",
   "socialImageAlt": "Marlene Wang — Petroleum engineering and fluid mechanics",
@@ -29,11 +28,13 @@
   "heroCaption": "Land drilling rig at dusk",
   "heroImageCredit": "Illustrative image",
   "interests": [
-    "Well construction and integrity",
-    "Engineering supervision and technical incident analysis",
-    "Multiphase flow and cuttings transport"
+    "Drilling and well engineering",
+    "Engineering supervision and incident analysis",
+    "Fluid mechanics and computational simulation"
   ],
-  "learning": [],
+  "learning": [
+    "Research and application of new engineering technologies"
+  ],
   "heroImageVariants": [
     {
       "path": "images/drilling-rig-480.webp",
@@ -45,6 +46,20 @@
     }
   ],
   "showIntroImage": false,
-  "photoWidth": 720,
-  "photoHeight": 960
+  "photoWidth": 960,
+  "photoHeight": 1280,
+  "values": {
+    "en": [
+      "I value practical competence, independent thinking, continuous learning, and responsibility. Beyond engineering, I’m interested in exploring different cultures, developing practical life skills, and contributing to communities through education and voluntary service.",
+      "I see professional growth as a chance to deepen my technical expertise and better understand how I can contribute to the world around me."
+    ],
+    "zh": [
+      "我重视实践能力、独立思考、持续学习和责任感。工程之外，我也愿意了解不同文化、学习实用的生活技能，并希望通过教育和志愿服务为社区尽一份力。",
+      "对我来说，职业成长既是积累专业能力的过程，也是理解周围世界、找到自己能有所贡献之处的机会。"
+    ]
+  },
+  "communityInterest": {
+    "en": "In the future, I would like to explore opportunities in volunteer search and rescue, international education, and STEM outreach.",
+    "zh": "未来如果条件允许，我希望了解并尝试参与志愿搜救、国际教育公益和 STEM 科普活动。"
+  }
 }

@@ -1,0 +1,24 @@
+---
+import FieldPhoto from '../../../components/FieldPhoto.astro';
+import FieldRecordBody from '../../../components/FieldRecordBody.astro';
+import FieldViewer from '../../../components/FieldViewer.astro';
+import { fieldRecords } from '../../../data/field';
+import { href } from '../../../data/site';
+import Page from '../../../layouts/Page.astro';
+
+export function getStaticPaths() {
+  return fieldRecords.filter(record => record.detailPage)
+    .map(record => ({ params: { id: record.id }, props: { record } }));
+}
+const { record } = Astro.props;
+---
+<Page title={record.title} back={{ label: 'Experience', url: href('experience/') }}>
+  <div class="prose">
+    <FieldRecordBody record={record} />
+    {record.details?.map(paragraph => <p>{paragraph}</p>)}
+  </div>
+  {record.images.length > 0 && <div class="field-section field-grid">
+    {record.images.map(photo => <FieldPhoto photo={photo} />)}
+  </div>}
+  <FieldViewer />
+</Page>

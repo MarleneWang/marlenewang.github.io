@@ -1,7 +1,24 @@
 {
-  "experience": [],
+  "experience": [
+    {
+      "organization": "SINOPEC",
+      "sector": "Oil and gas exploration",
+      "title": "",
+      "department": "",
+      "period": "",
+      "focus": [
+        "Engineering supervision",
+        "Drilling and well engineering",
+        "Technical analysis of production incidents"
+      ],
+      "responsibilities": [],
+      "practice": [],
+      "articles": ["annular-velocity"],
+      "projects": ["cuttings-transport"]
+    }
+  ],
   "education": [
-    {"title":"Master’s degree","organization":"","period":"","description":"","details":[]},
+    {"title":"Master’s degree in Fluid Mechanics","organization":"","period":"","description":"","details":[]},
     {"title":"Bachelor’s degree","organization":"","period":"","description":"","details":[]}
   ],
   "certifications": [],
@@ -13,7 +30,7 @@
         {
           "image": "images/travel-lakeside.webp",
           "alt": "Lakeside portrait with a forested mountain backdrop",
-          "caption": "A mountain lake",
+          "caption": "Jiuzhaigou, China",
           "width": 960,
           "height": 1280
         },
@@ -26,10 +43,18 @@
         }
       ]
     },
-    {"title":"Sports"},
+    {"title":"Sports & Exploration"},
     {"title":"Personal Projects"},
     {"title":"Other Interests"}
   ],
+  "communityCategories": [
+    "Volunteer Search & Rescue",
+    "Community Service",
+    "International Education",
+    "STEM Outreach",
+    "Social Contribution"
+  ],
+  "community": [],
   "expertise": [
     {
       "title":"Drilling & Well Construction",

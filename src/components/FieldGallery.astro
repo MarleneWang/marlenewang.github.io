@@ -1,0 +1,20 @@
+---
+import { fieldHref, type FieldRecord } from '../data/field';
+import FieldPhoto from './FieldPhoto.astro';
+import FieldRecordBody from './FieldRecordBody.astro';
+
+interface Props { records: FieldRecord[]; title?: string; }
+const { records, title = 'Field engineering gallery' } = Astro.props;
+---
+{records.length > 0 && <section class="field-section">
+  <h2>{title}</h2>
+  <div class="field-grid">
+    {records.map(record => <article class:list={['field-record', { 'field-record-group': record.images.length > 1 }]}>
+      <div class:list={{ 'field-grid': record.images.length > 1 }}>
+        {record.images.map(photo => <FieldPhoto photo={photo} />)}
+      </div>
+      <h3>{record.detailPage ? <a href={fieldHref(record.id)}>{record.title}</a> : record.title}</h3>
+      <FieldRecordBody record={record} />
+    </article>)}
+  </div>
+</section>}

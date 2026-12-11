@@ -16,12 +16,12 @@ import { href } from '../data/site';
   <section class="related">
     <h2>Experience</h2>
     <p class="quiet">{experience.length ? 'See the full timeline for responsibilities and engineering work.' : 'Employment records are pending publication.'}</p>
-    {experience.length > 0 && <ul>{experience.map(entry => <li>{[entry.title, entry.organization, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>}
+    {experience.length > 0 && <ul>{experience.map(entry => <li>{[entry.title, entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>}
     <a class="text-link" href={href('experience/')}>Experience →</a>
   </section>
   <section class="related">
     <h2>Education</h2>
-    <ul>{education.map(entry => <li>{[entry.title, entry.organization, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>
+    <ul>{education.map(entry => <li>{[entry.title, entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>
     <a class="text-link" href={href('education/')}>Education →</a>
   </section>
   <section class="related">

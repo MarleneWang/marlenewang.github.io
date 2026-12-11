@@ -39,7 +39,6 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
         {profile.linkedin && <a href={profile.linkedin}>LinkedIn</a>}
         {profile.github && <a href={profile.github}>GitHub</a>}
         <a href={href('contact/')}>Contact</a>
-        <a href={href('interests/')}>Personal interests</a>
       </nav>
     </aside>
 
@@ -58,8 +57,9 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
       <section class="home-section">
         <div class="section-heading"><h2>Professional experience</h2><a class="text-link" href={href('experience/')}>Career profile →</a></div>
         {experience.length ? experience.slice(0, 2).map(entry => <article class="home-record">
-          <h3>{entry.title}</h3>
-          <p class="quiet">{[entry.organization, entry.period].filter(Boolean).join(' · ')}</p>
+          <h3>{entry.title || entry.organization}</h3>
+          <p class="quiet">{[entry.title && entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</p>
+          {!!entry.focus?.length && <p>{entry.focus.join(' · ')}</p>}
         </article>) : <p class="quiet">Employment records are pending publication.</p>}
       </section>
 
@@ -70,7 +70,7 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
       </section>
 
       <section class="home-section">
-        <div class="section-heading"><h2>Research</h2><a class="text-link" href={href('expertise/')}>Technical expertise →</a></div>
+        <div class="section-heading"><h2>Technical focus</h2><a class="text-link" href={href('expertise/')}>Technical expertise →</a></div>
         {profile.about.slice(1).map(paragraph => <p>{paragraph}</p>)}
       </section>
 
@@ -81,6 +81,9 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
           <p class="quiet">{articleCategory(entry.data.category)}{entry.data.example && ' · Sample article'} · <time datetime={articleDate(entry.data.date)}>{dateLabel(entry.data.date)}</time> · {estimatedReadingTime(entry.body)} min read</p>
         </article>)}
         {!recent.length && <p class="quiet">Technical articles are pending publication.</p>}
+      </section>
+      <section class="home-section">
+        <div class="section-heading"><h2>Beyond engineering</h2><a class="text-link" href={href('interests/')}>Values and travel →</a></div>
       </section>
     </div>
   </div>

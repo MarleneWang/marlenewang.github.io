@@ -1,6 +1,9 @@
 ---
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
+import FieldGallery from '../../components/FieldGallery.astro';
+import FieldViewer from '../../components/FieldViewer.astro';
+import { fieldRecords } from '../../data/field';
 import Related from '../../components/Related.astro';
 import Page from '../../layouts/Page.astro';
 import { articleCategory, articleDate, articles, dateLabel, estimatedReadingTime, href, projects, relatedArticles } from '../../data/site';
@@ -8,6 +11,7 @@ export async function getStaticPaths() {
   return (await articles()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
+const field = fieldRecords.filter(record => record.relatedArticles?.includes(entry.id));
 const { Content, headings } = await render(entry);
 const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
 const articleLinks = relatedArticles(entry, await articles());
@@ -32,4 +36,8 @@ const projectLinks = (await projects()).filter(item => entry.data.relatedProject
   </div>
   <Related title="Related articles" collection="knowledge" entries={articleLinks} />
   <Related title="Related projects" collection="projects" entries={projectLinks} />
+  {field.length > 0 && <>
+    <FieldGallery records={field} title="Related field records" />
+    <FieldViewer />
+  </>}
 </Page>

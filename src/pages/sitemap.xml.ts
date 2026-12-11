@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { fieldPath, fieldRecords } from '../data/field';
 import { articleDate, articles, href, pages, projects, routes } from '../data/site';
 
 function escapeXml(value: string) {
@@ -14,6 +15,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     ...articleEntries.map(entry => ({
       path: `knowledge/${entry.id}/`, modified: articleDate(entry.data.updated ?? entry.data.date),
     })),
+    ...fieldRecords.filter(record => record.detailPage).map(record => ({ path: fieldPath(record.id) })),
     ...standalonePages.map(entry => ({ path: `${entry.id}/` })),
   ];
   const entries = paths.map(item => {

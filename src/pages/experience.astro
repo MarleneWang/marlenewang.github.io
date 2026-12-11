@@ -1,20 +1,57 @@
 ---
+import FieldGallery from '../components/FieldGallery.astro';
+import FieldPhoto from '../components/FieldPhoto.astro';
+import FieldViewer from '../components/FieldViewer.astro';
 import Page from '../layouts/Page.astro';
 import Timeline from '../components/Timeline.astro';
+import { fieldHref, fieldRecords } from '../data/field';
 import { experience } from '../data/records';
 import profile from '../data/profile.json';
-import { href } from '../data/site';
+import { articles, href, projects } from '../data/site';
 
-const areas = ['Drilling Engineering', 'Well Construction', 'Engineering Supervision', 'Well Integrity', 'Technical Incident Analysis'];
+const featured = fieldRecords.find(record => record.featured && record.images.length > 0);
+const portrait = featured?.images[0];
+const gallery = fieldRecords.filter(record => record !== featured || record.images.length > 1)
+  .map(record => record === featured ? { ...record, images: record.images.slice(1) } : record);
+const [projectEntries, articleEntries] = await Promise.all([projects(), articles()]);
+const projectIds = new Set(experience.flatMap(entry => entry.projects || []));
+const articleIds = new Set(experience.flatMap(entry => entry.articles || []));
+const references = [
+  ...projectEntries.filter(entry => projectIds.has(entry.id)).map(entry => ({ title: entry.data.title, url: href(`projects/${entry.id}/`) })),
+  ...articleEntries.filter(entry => articleIds.has(entry.id)).map(entry => ({ title: entry.data.title, url: href(`knowledge/${entry.id}/`) })),
+];
 ---
-<Page title="Experience" intro="Professional experience and areas of engineering practice.">
-  <Timeline records={experience} empty="Employment records are pending publication." />
-  <section class="related prose">
-    <h2>Areas of professional focus</h2>
-    <ul>{areas.map(area => <li>{area}</li>)}</ul>
-    {profile.learning.length > 0 && <><h2>Currently learning</h2><ul>{profile.learning.map(area => <li>{area}</li>)}</ul></>}
-    <h2>Development directions</h2>
+<Page title="Experience" intro="Oil and gas exploration, field engineering, and technical development.">
+  <div class:list={['experience-overview', { 'has-portrait': !!portrait }]}>
+    <div class="experience-copy">
+      <section class="career-section">
+        <h2>Professional experience</h2>
+        <Timeline records={experience} empty="Employment records are pending publication." heading="h3" showProjects={false} />
+      </section>
+      <section class="career-section">
+        <h2>Field engineering & site experience</h2>
+        <p>My field practice is in oil and gas exploration. It provides context for my work in engineering supervision and my interest in how drilling and well engineering decisions are made on site.</p>
+      </section>
+    </div>
+    {portrait && <aside class="experience-portrait" aria-label="Field practice photograph">
+      <FieldPhoto photo={portrait} featured />
+      {featured?.detailPage && <p><a href={fieldHref(featured.id)}>Read the field record →</a></p>}
+    </aside>}
+  </div>
+  <FieldGallery records={gallery} />
+  {fieldRecords.some(record => record.images.length > 0) && <FieldViewer />}
+  <section class="career-section">
+    <h2>Technical development</h2>
+    {profile.learning.length > 0 && <><h3>Learning and practice</h3>
+      <ul>{profile.learning.map(area => <li>{area}</li>)}</ul></>}
+    <h3>Research background</h3>
+    <p>My master’s research in fluid mechanics focused on CFD–DEM modeling of cuttings transport in inclined wellbores.</p>
+    <h3>Future directions</h3>
     <ul>{profile.directions.map(area => <li>{area}</li>)}</ul>
-    <div class="profile-links"><a class="text-link" href={href('cv/')}>Online CV →</a><a class="text-link" href={href('education/')}>Education →</a></div>
   </section>
+  {references.length > 0 && <section class="career-section">
+    <h2>Related projects and articles</h2>
+    <ul>{references.map(reference => <li><a href={reference.url}>{reference.title}</a></li>)}</ul>
+  </section>}
+  <div class="profile-links"><a class="text-link" href={href('cv/')}>Online CV →</a><a class="text-link" href={href('education/')}>Education →</a></div>
 </Page>

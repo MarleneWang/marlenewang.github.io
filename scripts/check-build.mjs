@@ -1,10 +1,44 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { canPublishFieldRecord } from '../src/data/field-publication.mjs';
 
 const base = ('/' + (process.env.SITE_BASE || '')).replace(/^\/+|\/+$/g, '');
 const prefix = base ? `/${base}/` : '/';
 const root = resolve('dist');
+const field = JSON.parse(readFileSync(new URL('../src/data/field-records.json', import.meta.url), 'utf8'));
+const engineering = 'images/engineering';
+const approvedAssets = new Set();
+const fieldCategories = new Set(field.categories.map(category => category.name));
+const fieldIds = new Set();
+for (const record of field.records) {
+  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id) && !fieldIds.has(record.id),
+    `Invalid or duplicate field record ID: ${record.id}`);
+  fieldIds.add(record.id);
+  assert(fieldCategories.has(record.category), `Unknown field category: ${record.category}`);
+}
+for (const record of field.records.filter(canPublishFieldRecord)) {
+  assert(record.images.length > 0 || record.detailPage, `Published field record has no display content: ${record.id}`);
+  for (const photo of record.images) {
+    const sources = [photo.path, ...(photo.variants?.map(variant => variant.path) ?? [])];
+    if (photo.thumbnail) sources.push(photo.thumbnail);
+    for (const source of sources) {
+      assert(/^images\/engineering\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.[a-z0-9]+$/.test(source),
+        `Invalid engineering asset path: ${source}`);
+      assert(existsSync(join(root, source)) && statSync(join(root, source)).isFile(),
+        `Missing approved engineering image: ${source}`);
+      approvedAssets.add(source);
+    }
+  }
+}
+const engineeringRoot = join(root, engineering);
+if (existsSync(engineeringRoot)) {
+  for (const entry of readdirSync(engineeringRoot, { recursive: true })) {
+    if (statSync(join(engineeringRoot, entry)).isDirectory()) continue;
+    assert(approvedAssets.has(`${engineering}/${entry.replaceAll('\\', '/')}`),
+      `Engineering image lacks publication approval: ${entry}`);
+  }
+}
 for (const file of ['.nojekyll', '404.html', 'sitemap.xml', 'robots.txt']) {
   assert(existsSync(join(root, file)), `Missing ${file}`);
 }

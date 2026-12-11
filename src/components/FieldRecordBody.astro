@@ -1,0 +1,21 @@
+---
+import type { FieldRecord } from '../data/field';
+import { articles, href, projects } from '../data/site';
+
+interface Props { record: FieldRecord; }
+const { record } = Astro.props;
+const references = [
+  ...(record.relatedProjects?.length ? await projects() : [])
+    .filter(item => record.relatedProjects?.includes(item.id))
+    .map(item => ({ title: item.data.title, url: href(`projects/${item.id}/`) })),
+  ...(record.relatedArticles?.length ? await articles() : [])
+    .filter(item => record.relatedArticles?.includes(item.id))
+    .map(item => ({ title: item.data.title, url: href(`knowledge/${item.id}/`) })),
+];
+const metadata = [record.date, record.location, record.operationStage].filter(Boolean);
+---
+<p class="overline">{record.category}</p>
+{metadata.length > 0 && <p class="quiet">{metadata.join(' · ')}</p>}
+{record.context && <p>{record.context}</p>}
+{!!record.involvement?.length && <p><strong>Involvement</strong> {record.involvement.join(' · ')}</p>}
+{references.length > 0 && <ul class="field-references">{references.map(item => <li><a href={item.url}>{item.title}</a></li>)}</ul>}

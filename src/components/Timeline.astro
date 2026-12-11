@@ -1,9 +1,15 @@
 ---
 import { projects, href } from '../data/site';
 import type { TimelineEntry } from '../data/records';
-interface Props { records: TimelineEntry[]; empty: string; kind?: 'experience' | 'education' }
-const { records, empty, kind = 'experience' } = Astro.props;
-const available = kind === 'experience' && records.some(entry => entry.projects?.length)
+interface Props {
+  records: TimelineEntry[];
+  empty: string;
+  kind?: 'experience' | 'education';
+  heading?: 'h2' | 'h3';
+  showProjects?: boolean;
+}
+const { records, empty, kind = 'experience', heading: Heading = 'h2', showProjects = true } = Astro.props;
+const available = kind === 'experience' && showProjects && records.some(entry => entry.projects?.length)
   ? await projects() : [];
 ---
 {records.length ? <ol class="timeline">
@@ -15,14 +21,15 @@ const available = kind === 'experience' && records.some(entry => entry.projects?
       { label: 'Technical focus', items: entry.focus },
       { label: 'Technical contributions', items: entry.contributions },
     ].filter(group => group.items?.length);
-    return <li>
-      <div>
+    return <li class:list={{ 'timeline-undated': !entry.period && !entry.location }}>
+      {(entry.period || entry.location) && <div>
         {entry.period && <p class="overline period">{entry.period}</p>}
         {entry.location && <p>{entry.location}</p>}
-      </div>
+      </div>}
       <div>
-        <h2>{entry.title}</h2>
-        {entry.organization && <p>{entry.organization}</p>}
+        <Heading>{entry.title || entry.organization}</Heading>
+        {entry.title && entry.organization && <p>{entry.organization}</p>}
+        {(entry.sector || entry.department) && <p>{[entry.sector, entry.department].filter(Boolean).join(' · ')}</p>}
         {entry.status && <p>{entry.status}</p>}
         {entry.description && <p>{entry.description}</p>}
         {details.length > 0 && <dl class="entry-details">{details.map(group => <>

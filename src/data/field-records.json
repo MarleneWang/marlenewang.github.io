@@ -1,0 +1,35 @@
+{
+  "categories": [
+    {"name":"Drilling Operations","zh":"钻井作业"},
+    {"name":"Well Construction","zh":"井筒工程"},
+    {"name":"Cementing Operations","zh":"固井作业"},
+    {"name":"Casing & Equipment","zh":"套管与设备"},
+    {"name":"Well Logging","zh":"测井相关"},
+    {"name":"Well Testing","zh":"试气相关"},
+    {"name":"Stimulation & Completion","zh":"储层改造与完井"},
+    {"name":"Engineering Supervision","zh":"工程监督"},
+    {"name":"Well Integrity","zh":"井筒完整性"},
+    {"name":"Field Environment","zh":"现场环境"}
+  ],
+  "records": [
+    {
+      "id": "field-practice-portrait",
+      "title": "Field practice in oil and gas exploration",
+      "category": "Field Environment",
+      "images": [
+        {
+          "path": "images/engineering/field-practice-portrait.webp",
+          "alt": "Marlene Wang in red workwear and a white hard hat at an oil and gas field site",
+          "caption": "On-site experience in oil and gas exploration.",
+          "captionZh": "油气勘探现场实践。",
+          "width": 960,
+          "height": 1280
+        }
+      ],
+      "order": 10,
+      "featured": true,
+      "public": false,
+      "approval": "pending"
+    }
+  ]
+}

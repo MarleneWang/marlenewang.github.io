@@ -63,3 +63,26 @@ npm run preview
 ## 隐私
 
 只提交可以公开的图片、履历和资料。公开仓库中的 JSON、草稿 Markdown、未挂链接的 PDF 和隐藏显示的证书字段仍可被下载。企业内部报告、井场敏感信息、非公开工程数据和个人敏感信息应保留在仓库之外。
+
+## 职业档案与图片落地
+
+- **头像**通过 `src/data/profile.json` 的 `photo`、`photoAlt`、`photoWidth` 和 `photoHeight` 更新。首页和 About 复用同一文件。当前使用 `public/images/travel-lakeside.webp`，九寨沟旅行记录也引用这个文件。原证件照仍为 `public/images/marlene-wang.webp`。
+- **工作经历**在 `src/data/records.json` 的 `experience` 更新。核准后填写 `title`（岗位英文名称）、`organization`（公司）、`department`（部门英文名称）、`period`（任职时间）。将确认过的实际职责写入 `responsibilities`，现场实践写入 `practice`，技术方向写入 `focus`，贡献写入 `contributions`。用 `projects` 和 `articles` 引用相关文件名。首页与 CV 读取同一份经历。
+- **技术学习与价值观**在 `src/data/profile.json` 更新。技术学习使用 `learning`，未来方向使用 `directions`。About 与 Beyond Engineering 读取 `values.en`。中文概览读取 `values.zh`。未来社区服务方向使用 `communityInterest.en` 和 `communityInterest.zh`。英文与中文的其他正文分别在相关页面和 `src/pages/zh/index.astro` 维护。
+- **旅行与摄影**在 `src/data/records.json` 的 `interests` 下编辑 Travel 或 Photography 的 `gallery`。填写 `image`、`alt`、`caption`，并建议填写 `width` 和 `height` 以减少加载跳动。新照片可以放在 `public/images/travel/`，现有图片可以继续以原路径引用。
+- **公益与救援**在同文件的 `community` 中维护，可填写 `title`、`category`（参照 `communityCategories`）、`organization`、`period`、`role`、`credentials`、`contribution`、`image` 和 `alt`。确认可公开的实际活动设置 `status: "completed"` 和 `public: true`。计划可作为理念或兴趣维护。未获同意公开的活动素材应留在仓库外。
+
+### 工程现场实践档案
+
+工程现场记录的配置集中在 `src/data/field-records.json`。分类提供英文及中文名称。页面只渲染有公开内容的记录，分类字段将随记录显示。单图可复用在 Experience、项目详情和技术文章中，对应资源和说明在此处维护一次。
+
+1. 新增记录时，填写唯一的短横线 ID、`title`、`category` 和 `images`。每张图片填写 `path` 和 `alt`，可填写 `caption`、`captionZh`、`width` 和 `height`。日期、地名仅在确认可公开时填写 `date` 和 `location`。
+2. 有足够资料时，填写 `operationStage` 和 `context`。用 `involvement` 数组区分 `Site observation`（现场观察）、`Technical learning`（技术学习）、`Engineering supervision`（工程监督）、`Technical analysis`（技术分析）或 `Project contribution`（项目贡献）。
+3. 用 `relatedProjects`、`relatedArticles` 分别填写项目或文章的文件名，例如 `cuttings-transport`、`annular-velocity`。相关详情页自动引用该记录中的图片和说明。设置 `order` 控制顺序，`featured: true` 顶部显示第一张照片。
+4. 有完整案例时填入 `details` 段落数组，设 `detailPage: true` 启用 `/experience/field/记录ID/`。点击缩略图可查看完整画面，按 Escape 或关闭按钮退出。可选 `thumbnail` 或 `variants`（例如 `[{"path":"images/engineering/example-480.webp","width":480}]`）提供小图或响应式版本。保持照片原色与比例。
+5. 默认保留 `public: false` 与 `approval: "pending"`。确认企业公开权限及 HSE 后，导出去除 EXIF/GPS 的公开副本，放到 `public/images/engineering/`，并同时设置 `public: true` 和 `approval: "approved"`。被拒绝的记录可用 `approval: "withheld"`。原图、未批准的副本和敏感描述放在仓库外。公开仓库里的静态文件本身可被下载，页面开关只控制显示；构建检查会拒绝发布目录里没有对应审批记录的工程图片。
+6. 审批时核对画面中可能出现的井号、地理位置、铭牌编号、屏幕、文件、参数、第三方肖像及 HSE 要求。工程图片的审核副本可在与发布目录隔离的本地环境预览。正式发布沿用本说明开头的 GitHub Pages 流程。
+
+### 科研图表
+
+科研图、仿真云图和设备结构图可放在 `public/images/research/`，通过 Markdown 插入。尽量使用原比例和完整画面，保留图例、坐标、标注和关键数据。线图可保留 SVG，云图使用清晰的有损压缩副本或 PNG，具体视数据表达需要而定。项目说明与发布许可确认后，再填写真实模拟参数、结果、个人贡献和发表信息。
