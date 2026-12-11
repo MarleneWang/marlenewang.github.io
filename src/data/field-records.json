@@ -19,17 +19,17 @@
       "images": [
         {
           "path": "images/engineering/field-practice-portrait.webp",
-          "alt": "Marlene Wang in red workwear and a white hard hat at an oil and gas field site",
-          "caption": "On-site experience in oil and gas exploration.",
-          "captionZh": "油气勘探现场实践。",
+          "alt": "Marlene Wang in red workwear and a white hard hat with the site background concealed",
+          "caption": "On-site experience in oil and gas exploration. The background has been concealed to protect the site location.",
+          "captionZh": "油气勘探现场实践。为保护现场位置，背景已遮蔽。",
           "width": 960,
           "height": 1280
         }
       ],
       "order": 10,
       "featured": true,
-      "public": false,
-      "approval": "pending"
+      "public": true,
+      "approval": "approved"
     }
   ]
 }
