@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+import Expertise from '../components/Expertise.astro';
+import { href } from '../data/site';
+---
+<Page title="Expertise" intro="Engineering practice, flow physics, and computational modeling.">
+  <Expertise />
+  <p><a class="text-link" href={href('certifications/')}>View certifications →</a></p>
+</Page>

@@ -1,0 +1,51 @@
+---
+import Page from '../../layouts/Page.astro';
+import { articles, href } from '../../data/site';
+const entries = await articles();
+const categories = [...new Set(entries.map(({ data }) => data.category))].sort();
+const tags = [...new Set(entries.flatMap(({ data }) => data.tags))].sort();
+---
+<Page title="Knowledge" intro="Technical articles and learning notes on drilling, flow physics, and simulation.">
+  <form id="article-filters" class="filters" role="search" hidden>
+    <label>Search articles<input id="search" type="search" placeholder="Title, topic, or keyword" /></label>
+    <label>Category<select id="category"><option value="">All categories</option>{categories.map(value => <option>{value}</option>)}</select></label>
+    <label>Tag<select id="tag"><option value="">All tags</option>{tags.map(value => <option>{value}</option>)}</select></label>
+  </form>
+  <p id="search-status" class="search-status" aria-live="polite"></p>
+  <div id="article-results">
+    {entries.map(entry => <article class="article-list-item" data-article data-category={entry.data.category} data-tags={JSON.stringify(entry.data.tags)}
+      data-search={[entry.data.title, entry.data.summary, entry.data.category, ...entry.data.tags, entry.body].join(' ').toLocaleLowerCase()}>
+      <p class="overline">{entry.data.category}{entry.data.example && ' · Sample article'}</p>
+      <h2><a href={href(`knowledge/${entry.id}/`)}>{entry.data.title} ↗</a></h2>
+      <p>{entry.data.summary}</p>
+      <ul class="tags">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
+    </article>)}
+  </div>
+  {!entries.length && <p class="empty">Articles to be added.</p>}
+</Page>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#article-filters');
+  const search = document.querySelector<HTMLInputElement>('#search');
+  const category = document.querySelector<HTMLSelectElement>('#category');
+  const tag = document.querySelector<HTMLSelectElement>('#tag');
+  const status = document.querySelector('#search-status');
+  const entries = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  if (form && search && category && tag && status && entries.length) {
+    form.hidden = false;
+    const filter = () => {
+      const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const entry of entries) {
+        const visible = terms.every(term => entry.dataset.search?.includes(term))
+          && (!category.value || entry.dataset.category === category.value)
+          && (!tag.value || JSON.parse(entry.dataset.tags || '[]').includes(tag.value));
+        entry.hidden = !visible;
+        count += Number(visible);
+      }
+      status.textContent = count ? `${count} ${count === 1 ? 'article' : 'articles'}` : 'No articles match your filters.';
+    };
+    form.addEventListener('input', filter);
+    form.addEventListener('submit', event => event.preventDefault());
+    filter();
+  }
+</script>

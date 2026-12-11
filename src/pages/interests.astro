@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import records from '../data/records.json';
+import { href } from '../data/site';
+---
+<Page title="Personal interests" intro="Photography, travel, and other interests beyond engineering.">
+  <div class="card-grid">{records.interests.map(entry => <article class="card">
+    {entry.image && <img class="card-image" src={href(entry.image)} alt={entry.alt} loading="lazy" />}
+    <h2>{entry.title}</h2><p>{entry.description}</p>
+  </article>)}</div>
+</Page>

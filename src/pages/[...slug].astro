@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../layouts/Page.astro';
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => !data.draft);
+  const reserved = ['about', 'experience', 'education', 'expertise', 'projects', 'certifications', 'knowledge', 'interests', 'contact', 'zh', '404'];
+  return pages.map(entry => {
+    if (reserved.includes(entry.id.split('/')[0])) throw new Error(`Choose another path for content page "${entry.id}".`);
+    return { params: { slug: entry.id }, props: { entry } };
+  });
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Page title={entry.data.title} intro={entry.data.summary}>
+  <article class="prose"><Content /></article>
+</Page>

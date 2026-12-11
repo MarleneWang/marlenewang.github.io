@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../../layouts/Page.astro';
+import { href, projects } from '../../data/site';
+export async function getStaticPaths() {
+  return (await projects()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Page title={entry.data.title} intro={entry.data.summary} back={{ label: 'Projects', url: href('projects/') }}>
+  <article class="prose">
+    <p class="overline">{entry.data.category}{entry.data.example && ' · Illustrative project'}</p>
+    {entry.data.image && <img src={href(entry.data.image)} alt={entry.data.imageAlt || ''} />}
+    <Content />
+  </article>
+</Page>

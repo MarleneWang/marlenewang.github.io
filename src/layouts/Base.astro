@@ -1,0 +1,88 @@
+---
+import '../styles/site.css';
+import profile from '../data/profile.json';
+import nav from '../data/navigation.json';
+import { href } from '../data/site';
+const { title, description = profile.intro, lang = 'en' } = Astro.props;
+const home = href();
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f7f7f3" />
+  {Astro.site && <link rel="canonical" href={new URL(current, Astro.site)} />}
+  <link rel="icon" href={href('images/mark.svg')} type="image/svg+xml" />
+  <title>{title ? `${title} | ${profile.name}` : `${profile.name} | Engineering & Fluid Mechanics`}</title>
+  <script is:inline>
+    try {
+      const theme = localStorage.getItem('marlene-theme');
+      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href={home}><span class="monogram" aria-hidden="true">MW</span><span>{profile.name}</span></a>
+      <nav id="main-nav" aria-label="Main navigation">
+        {nav.map(item => {
+          const url = href(item.path);
+          const active = item.path ? current.startsWith(url) : current === url;
+          return <a href={url} aria-current={active ? 'page' : undefined}>{item.label}</a>;
+        })}
+      </nav>
+      <div class="header-actions">
+        <a class="language" href={lang === 'zh' ? home : href('zh/')} lang={lang === 'zh' ? 'en' : 'zh'} aria-label={lang === 'zh' ? 'English' : '中文概览'}>{lang === 'zh' ? 'EN' : '中文'}</a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.9 14.3A9 9 0 0 1 9.7 3.1 9 9 0 1 0 20.9 14.3Z"/></svg>
+        </button>
+        <a class="header-contact" href={href('contact/')}>Get in touch <span aria-hidden="true">↗</span></a>
+        <button id="menu-toggle" class="icon-button menu-button" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer"><div class="shell footer-row">
+    <a class="brand" href={home}><span class="monogram" aria-hidden="true">MW</span><span>{profile.name}</span></a>
+    <nav aria-label="More pages">
+      <a href={href('education/')}>Education</a><a href={href('certifications/')}>Certifications</a>
+      <a href={href('interests/')}>Interests</a><a href={href('contact/')}>Contact</a>
+    </nav>
+    {profile.github && <a href={profile.github}>GitHub ↗</a>}
+  </div></footer>
+  <script>
+    const root = document.documentElement;
+    const theme = document.querySelector<HTMLButtonElement>('#theme-toggle');
+    const media = matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
+    const syncTheme = () => theme?.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+    syncTheme();
+    media.addEventListener('change', syncTheme);
+    theme?.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('marlene-theme', next); } catch {}
+      syncTheme();
+    });
+    const menu = document.querySelector('#menu-toggle');
+    const nav = document.querySelector('#main-nav');
+    const toggleMenu = (open: boolean) => {
+      nav?.classList.toggle('is-open', open);
+      menu?.setAttribute('aria-expanded', String(open));
+    };
+    root.classList.add('js');
+    menu?.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+        toggleMenu(false);
+        (menu as HTMLButtonElement).focus();
+      }
+    });
+  </script>
+</body>
+</html>

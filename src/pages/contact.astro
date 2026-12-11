@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import profile from '../data/profile.json';
+import { href } from '../data/site';
+const methods = [
+  { label: 'Email', url: profile.email && `mailto:${profile.email}`, text: profile.email },
+  { label: 'LinkedIn', url: profile.linkedin, text: 'Open LinkedIn profile ↗' },
+  { label: 'GitHub', url: profile.github, text: 'Open GitHub profile ↗' },
+  { label: 'Résumé', url: profile.resume && href(profile.resume), text: 'Download résumé ↓', download: true },
+];
+---
+<Page title="Contact" intro="Connect with Marlene Wang.">
+  <dl class="contact-list">{methods.map(method => <div>
+    <dt>{method.label}</dt>
+    <dd>{method.url ? <a class="text-link" href={method.url} download={method.download}>{method.text}</a> : <span>To be added</span>}</dd>
+  </div>)}</dl>
+</Page>

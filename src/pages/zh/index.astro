@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import { href } from '../../data/site';
+---
+<Page title="中文概览" intro="Marlene Wang · 石油工程与流体力学" lang="zh">
+  <div class="prose">
+    <p>我的专业方向包括钻井工程、井建工程、工程监督、流体力学与计算流体力学。我关注井筒完整性、技术事件分析、岩屑运移和 CFD–DEM 耦合。</p>
+    <p>详细内容目前以英文发布。</p>
+    <ul>
+      <li><a href={href('experience/')}>工作经历</a></li><li><a href={href('projects/')}>技术项目</a></li>
+      <li><a href={href('knowledge/')}>技术文章</a></li><li><a href={href('contact/')}>联系方式</a></li>
+    </ul>
+  </div>
+</Page>

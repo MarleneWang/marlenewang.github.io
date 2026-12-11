@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../../layouts/Page.astro';
+import { articles, href } from '../../data/site';
+export async function getStaticPaths() {
+  return (await articles()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.date.toISOString().slice(0, 10);
+---
+<Page title={entry.data.title} intro={entry.data.summary} back={{ label: 'Knowledge', url: href('knowledge/') }}>
+  <article class="prose">
+    <p class="overline">{entry.data.category} · {entry.data.example ? 'Sample article' : <time datetime={date}>{date}</time>}</p>
+    <ul class="tags">{entry.data.tags.map(tag => <li>{tag}</li>)}</ul>
+    <Content />
+  </article>
+</Page>

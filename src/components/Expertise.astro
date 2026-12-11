@@ -1,0 +1,12 @@
+---
+import records from '../data/records.json';
+const { compact = false } = Astro.props;
+const icons = ['M4 19h16M7 19l5-15 5 15M8.5 14h7M10 9h4', 'M3 8c3.5-5 5.5 5 9 0s5.5 5 9 0M3 16c3.5-5 5.5 5 9 0s5.5 5 9 0', 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9'];
+---
+<div class="card-grid">
+  {records.expertise.map((group, index) => <article class="card expertise-card">
+    <div class="field-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[index % icons.length]} /></svg></div>
+    <h3>{group.title}</h3><p>{group.description}</p>
+    {!compact && <ul class="tags">{group.skills.map(skill => <li>{skill}</li>)}</ul>}
+  </article>)}
+</div>

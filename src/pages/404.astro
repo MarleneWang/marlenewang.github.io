@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import { href } from '../data/site';
+---
+<Page title="Page not found" intro="The requested page could not be found.">
+  <a class="button primary" href={href()}>Return home →</a>
+</Page>

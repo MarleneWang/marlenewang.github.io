@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro';
+import Timeline from '../components/Timeline.astro';
+import records from '../data/records.json';
+import { href } from '../data/site';
+---
+<Page title="Experience" intro="A timeline for roles, responsibilities, and engineering work.">
+  <Timeline records={records.experience} empty="Role titles, organizations, dates, and responsibilities will be added here." />
+  <p><a class="text-link" href={href('education/')}>View education →</a></p>
+</Page>

@@ -1,0 +1,8 @@
+---
+import Page from '../layouts/Page.astro';
+import Timeline from '../components/Timeline.astro';
+import records from '../data/records.json';
+---
+<Page title="Education" intro="Degree programs and academic background.">
+  <Timeline records={records.education} empty="Education details will be added here." />
+</Page>

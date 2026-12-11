@@ -1,0 +1,8 @@
+[
+  {"label":"Home","path":""},
+  {"label":"About","path":"about/"},
+  {"label":"Experience","path":"experience/"},
+  {"label":"Expertise","path":"expertise/"},
+  {"label":"Projects","path":"projects/"},
+  {"label":"Knowledge","path":"knowledge/"}
+]

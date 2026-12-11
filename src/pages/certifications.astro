@@ -1,0 +1,8 @@
+---
+import Page from '../layouts/Page.astro';
+import Timeline from '../components/Timeline.astro';
+import records from '../data/records.json';
+---
+<Page title="Certifications" intro="Professional qualifications and technical training.">
+  <Timeline records={records.certifications} empty="Verified credentials and training details will be added here." />
+</Page>

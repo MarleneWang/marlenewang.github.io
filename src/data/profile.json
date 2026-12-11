@@ -1,0 +1,17 @@
+{
+  "name": "Marlene Wang",
+  "role": "Petroleum Engineering · Fluid Mechanics",
+  "headline": ["Engineering wells.", "Understanding flow."],
+  "intro": "I’m Marlene Wang. My professional interests span drilling engineering, well construction, engineering supervision, and computational fluid dynamics.",
+  "photo": "",
+  "photoAlt": "Portrait of Marlene Wang",
+  "email": "",
+  "linkedin": "",
+  "github": "https://github.com/MarleneWang",
+  "resume": "",
+  "about": [
+    "My background spans petroleum engineering, fluid mechanics, drilling engineering, engineering supervision, and computational fluid dynamics.",
+    "I’m interested in the relationship between well construction in the field and the flow physics that inform engineering decisions. My technical interests include well integrity, incident analysis, cuttings transport, and CFD–DEM coupling."
+  ],
+  "directions": ["Well construction and integrity", "Engineering supervision and technical incident analysis", "Multiphase flow and computational simulation"]
+}

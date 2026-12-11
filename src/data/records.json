@@ -1,0 +1,17 @@
+{
+  "experience": [],
+  "education": [
+    {"title":"Master’s degree","organization":"","period":"","description":"","details":[]},
+    {"title":"Bachelor’s degree","organization":"","period":"","description":"","details":[]}
+  ],
+  "certifications": [],
+  "interests": [
+    {"title":"Photography","description":"Space for selected photographs and captions.","image":"","alt":""},
+    {"title":"Travel","description":"Space for travel notes and photo essays.","image":"","alt":""}
+  ],
+  "expertise": [
+    {"title":"Drilling & well construction","description":"Well delivery, field oversight, and the engineering decisions that support safe and reliable operations.","skills":["Drilling Engineering","Well Construction","Engineering Supervision","Well Integrity","Technical Incident Analysis"]},
+    {"title":"Fluid mechanics & transport","description":"Flow physics and solids transport in wellbore and multiphase systems.","skills":["Fluid Mechanics","Cuttings Transport"]},
+    {"title":"Computational simulation","description":"Numerical modeling of flow and coupled fluid–particle systems.","skills":["Computational Fluid Dynamics","CFD–DEM Coupling","ANSYS Fluent","Altair EDEM"]}
+  ]
+}
