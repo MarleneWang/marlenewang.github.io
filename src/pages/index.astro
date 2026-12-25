@@ -3,12 +3,14 @@ import ProjectRow from '../components/ProjectRow.astro';
 import Base from '../layouts/Base.astro';
 import profile from '../data/profile.json';
 import { experience } from '../data/records';
+import { fieldRecords } from '../data/field';
 import { articleCategory, articleDate, dateLabel, estimatedReadingTime, href, projects, articles } from '../data/site';
 
 const [projectEntries, articleEntries] = await Promise.all([projects(), articles()]);
 const featured = projectEntries.filter(entry => entry.data.featured);
 const selected = (featured.length ? featured : projectEntries).slice(0, 3);
 const recent = articleEntries.slice(0, 3);
+const featuredField = fieldRecords.find(record => record.featured && record.images.length)?.images[0];
 const introImage = profile.showIntroImage && profile.heroImage;
 const introSources = profile.heroImageVariants.map(item => `${href(item.path)} ${item.width}w`).join(', ');
 ---
@@ -56,11 +58,19 @@ const introSources = profile.heroImageVariants.map(item => `${href(item.path)} $
 
       <section class="home-section">
         <div class="section-heading"><h2>Professional experience</h2><a class="text-link" href={href('experience/')}>Career profile →</a></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-3);">
+          <div style="flex:1 1 15rem;min-width:0;">
         {experience.length ? experience.slice(0, 2).map(entry => <article class="home-record">
           <h3>{entry.title || entry.organization}</h3>
           <p class="quiet">{[entry.title && entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</p>
           {!!entry.focus?.length && <p>{entry.focus.join(' · ')}</p>}
         </article>) : <p class="quiet">Employment records are pending publication.</p>}
+          </div>
+          {featuredField && <figure class="home-media" style="flex:0 1 19rem;max-width:100%;margin-top:0;">
+            <a href={href('experience/')}><img src={href(featuredField.path)} alt={featuredField.alt} width={featuredField.width} height={featuredField.height} style="width:100%;height:auto;" loading="lazy" decoding="async" /></a>
+            {featuredField.caption && <figcaption>{featuredField.caption}</figcaption>}
+          </figure>}
+        </div>
       </section>
 
       <section class="home-section">
