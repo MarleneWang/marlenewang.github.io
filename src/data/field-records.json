@@ -30,6 +30,25 @@
       "featured": true,
       "public": true,
       "approval": "approved"
+    },
+    {
+      "id": "field-drilling-rig-team",
+      "title": "Onshore drilling site",
+      "category": "Field Environment",
+      "images": [
+        {
+          "path": "images/engineering/field-drilling-rig-team.jpg",
+          "alt": "Two workers in red workwear and white hard hats standing in front of a land drilling rig",
+          "caption": "Onshore drilling site — field engineering experience.",
+          "captionZh": "陆上钻井现场——工程实践。",
+          "width": 1536,
+          "height": 2048
+        }
+      ],
+      "order": 5,
+      "featured": true,
+      "public": true,
+      "approval": "approved"
     }
   ]
 }
