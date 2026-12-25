@@ -1,37 +1,148 @@
 ---
 import Page from '../layouts/Page.astro';
 import profile from '../data/profile.json';
-import { credentials, education, experience } from '../data/records';
 import { href } from '../data/site';
+
+// Online CV content follows the supplied WYR-cv.pdf. Update these records when the PDF is revised.
+const summary = 'Drilling engineering professional with a Master’s degree in Fluid Mechanics and an academic background in petroleum engineering. Experienced in drilling engineering processes, well construction, and technical incident analysis, with a focus on well integrity, operational risk identification, and engineering problem-solving. Interested in applying engineering knowledge to improve well construction safety, operational reliability, and technical assurance across the oil and gas industry.';
+const professionalExperience = [
+  {
+    organization: 'SINOPEC – Exploration Branch',
+    title: 'Drilling Engineering & Technology R&D',
+    location: 'Sichuan, China',
+    period: '2026 – Present',
+    bullets: [
+      'Participate in engineering supervision of exploration wells, supporting field operations and well construction activities.',
+      'Support drilling engineering operations throughout the exploration well construction process, including drilling, directional drilling, casing, and cementing.',
+      'Participate in technical incident analysis, reviewing operational data and engineering records to identify potential causes and improve operational practices.',
+      'Assist in technical documentation, engineering assessments, and the implementation of engineering improvements.',
+    ],
+  },
+];
+const educationRecords = [
+  {
+    organization: 'Southwest Petroleum University',
+    title: 'Master of Engineering in Fluid Mechanics',
+    location: 'Chengdu, China',
+    period: 'September 2023 – June 2026',
+    bullets: [
+      'Specialized in fluid mechanics and petroleum engineering applications.',
+      'Conducted research on cuttings transport and bed formation in deviated wellbores using CFD–DEM numerical simulations.',
+    ],
+  },
+  {
+    organization: 'Southwest Petroleum University',
+    title: 'Bachelor of Science in Information and Computational Science',
+    location: 'Chengdu, China',
+    period: 'September 2018 – June 2022',
+    bullets: [
+      'Developed a foundation in applied mathematics, computational methods, and scientific analysis.',
+      'Acquired quantitative and analytical skills applicable to engineering problem-solving.',
+    ],
+  },
+];
+const researchExperience = [
+  {
+    organization: 'Southwest Petroleum University',
+    title: 'Master’s Research Project – CFD–DEM Simulation of Cuttings Transport in Deviated Wellbores',
+    location: 'Chengdu, China',
+    period: 'September 2023 – June 2026',
+    bullets: [
+      'Conducted CFD–DEM numerical simulations to investigate cuttings transport and cuttings bed formation in deviated wellbores.',
+      'Developed computational models using ANSYS Fluent and EDEM to analyze fluid–particle interactions under different flow conditions.',
+      'Investigated the effects of wellbore geometry and operational parameters on cuttings transport behavior.',
+      'Applied numerical simulation techniques to evaluate hole-cleaning performance and support drilling engineering research.',
+    ],
+    link: 'projects/cuttings-transport/',
+  },
+  {
+    organization: 'Southwest Petroleum University',
+    title: 'Undergraduate Research Project – Algorithm Development for Building Solar Exposure Systems',
+    location: 'Chengdu, China',
+    period: 'September 2018 – June 2022',
+    bullets: [
+      'Studied algorithmic approaches for analyzing solar exposure and sunlight conditions in building environments.',
+      'Applied computational and mathematical methods to develop algorithms for building sunlight analysis.',
+      'Worked on computational problem-solving and algorithm optimization for building-related applications.',
+    ],
+  },
+];
+const additional = [
+  { title: 'Simulation & software', content: 'ANSYS Fluent, EDEM, CFD–DEM Numerical Simulation, MATLAB, Python.' },
+  { title: 'Research interests', content: 'Drilling Technology, Wellbore Hydraulics, Fluid–Particle Interaction, Engineering Technology Development and Application.' },
+  { title: 'Professional training', content: 'Well Control, H₂S Safety, Petroleum Engineering Safety and Operational Risk Management.' },
+  { title: 'Languages', content: 'Chinese (Native); English (Professional Working Proficiency).' },
+];
 ---
-<Page title="Curriculum vitae" intro={profile.name + ' · ' + profile.role}>
-  <div class="prose">
-    <h2>Professional profile</h2>
-    {profile.about.map(paragraph => <p>{paragraph}</p>)}
-    <div class="profile-links">
-      {profile.resume && <a class="button primary" href={href(profile.resume)} download>Download CV (PDF) ↓</a>}
-      <a class="text-link" href={href('contact/')}>Contact information →</a>
-    </div>
+<Page title="Curriculum vitae" intro={profile.name + ' (Yuruo Wang) · Drilling Engineering & Technology R&D'}>
+  <div class="cv-document">
+    <section class="cv-intro" aria-label="Contact and availability">
+      <p class="quiet">Chengdu, China · Available for remote projects · Flexible time zones</p>
+      <p><a href="mailto:marlenewang922@gmail.com">marlenewang922@gmail.com</a></p>
+      <div class="profile-links">
+        {profile.resume && <a class="button primary" href={href(profile.resume)} download>Download CV (PDF) ↓</a>}
+        <a class="text-link" href={href('contact/')}>Contact information →</a>
+      </div>
+    </section>
+    <section class="cv-section">
+      <h2>Professional summary</h2>
+      <p>{summary}</p>
+    </section>
+    <section class="cv-section">
+      <div class="cv-section-heading"><h2>Professional experience</h2><a class="text-link" href={href('experience/')}>Field experience →</a></div>
+      {professionalExperience.map(entry => <article class="cv-entry">
+        <div class="cv-entry-header"><h3>{entry.organization}</h3><span class="quiet">{entry.location}</span></div>
+        <div class="cv-entry-details"><p class="cv-role">{entry.title}</p><span class="quiet">{entry.period}</span></div>
+        <ul>{entry.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+      </article>)}
+    </section>
+    <section class="cv-section">
+      <div class="cv-section-heading"><h2>Education</h2><a class="text-link" href={href('education/')}>Education →</a></div>
+      {educationRecords.map(entry => <article class="cv-entry">
+        <div class="cv-entry-header"><h3>{entry.organization}</h3><span class="quiet">{entry.location}</span></div>
+        <div class="cv-entry-details"><p class="cv-role">{entry.title}</p><span class="quiet">{entry.period}</span></div>
+        <ul>{entry.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+      </article>)}
+    </section>
+    <section class="cv-section">
+      <div class="cv-section-heading"><h2>Research experience</h2><a class="text-link" href={href('projects/')}>Projects →</a></div>
+      {researchExperience.map(entry => <article class="cv-entry">
+        <div class="cv-entry-header"><h3>{entry.organization}</h3><span class="quiet">{entry.location}</span></div>
+        <div class="cv-entry-details"><p class="cv-role">{entry.title}</p><span class="quiet">{entry.period}</span></div>
+        <ul>{entry.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+        {entry.link && <a class="text-link" href={href(entry.link)}>View research project →</a>}
+      </article>)}
+    </section>
+    <section class="cv-section">
+      <h2>Additional information</h2>
+      <dl class="cv-additional">{additional.map(item => <div><dt>{item.title}</dt><dd>{item.content}</dd></div>)}</dl>
+      <div class="profile-links"><a class="text-link" href={href('expertise/')}>Technical expertise →</a><a class="text-link" href={href('certifications/')}>Certifications →</a></div>
+    </section>
   </div>
-  <section class="related">
-    <h2>Experience</h2>
-    <p class="quiet">{experience.length ? 'See the full timeline for responsibilities and engineering work.' : 'Employment records are pending publication.'}</p>
-    {experience.length > 0 && <ul>{experience.map(entry => <li>{[entry.title, entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>}
-    <a class="text-link" href={href('experience/')}>Experience →</a>
-  </section>
-  <section class="related">
-    <h2>Education</h2>
-    <ul>{education.map(entry => <li>{[entry.title, entry.organization, entry.sector, entry.period].filter(Boolean).join(' · ')}</li>)}</ul>
-    <a class="text-link" href={href('education/')}>Education →</a>
-  </section>
-  <section class="related">
-    <h2>Technical expertise</h2>
-    <ul>{profile.interests.map(item => <li>{item}</li>)}</ul>
-    <a class="text-link" href={href('expertise/')}>Expertise →</a>
-  </section>
-  {credentials.length > 0 && <section class="related">
-    <h2>Certifications</h2>
-    <ul>{credentials.map(entry => <li>{entry.title}</li>)}</ul>
-    <a class="text-link" href={href('certifications/')}>Certifications →</a>
-  </section>}
 </Page>
+<style>
+  .cv-document { max-width: 58rem; }
+  .cv-intro { display: grid; gap: .45rem; }
+  .cv-intro .profile-links { margin-top: .55rem; }
+  .cv-section { margin-top: 1.8rem; padding-top: 1.45rem; border-top: var(--rule); }
+  .cv-section h2 { margin-bottom: .75rem; }
+  .cv-section-heading, .cv-entry-header, .cv-entry-details { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.1rem; }
+  .cv-section-heading { margin-bottom: .65rem; }
+  .cv-section-heading h2 { margin-bottom: 0; }
+  .cv-entry { padding: .5rem 0 1.1rem; }
+  .cv-entry + .cv-entry { border-top: var(--rule); padding-top: 1.15rem; }
+  .cv-entry-header h3 { font-size: 1.06rem; }
+  .cv-entry-header .quiet, .cv-entry-details .quiet { font-size: .88rem; }
+  .cv-role { font-weight: 600; }
+  .cv-entry-details { margin-top: .3rem; }
+  .cv-entry ul { margin: .65rem 0 .3rem; padding-inline-start: 1.25rem; }
+  .cv-entry li + li { margin-top: .28rem; }
+  .cv-additional { display: grid; gap: .8rem; }
+  .cv-additional > div { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; column-gap: 1rem; }
+  .cv-additional dt { font-weight: 600; }
+  .cv-additional dd { margin: 0; }
+  @media (max-width: 650px) {
+    .cv-entry-header, .cv-entry-details { flex-direction: column; align-items: flex-start; }
+    .cv-additional > div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>
